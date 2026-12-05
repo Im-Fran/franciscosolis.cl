@@ -36,8 +36,9 @@
     "updated": "Updated {{date}}"
   },
   "contact": {
-    "support": "For help with this product, write to",
-    "empty": "No contact details have been published yet."
+    "support": "For help with this product, use the",
+    "empty": "No contact details have been published yet.",
+    "support_link": "support form"
   },
   "payment": {
     "buy_cta": "Get it",

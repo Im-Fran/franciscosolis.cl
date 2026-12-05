@@ -1,10 +1,12 @@
 import {useRef} from "react";
 import {useTranslation} from "react-i18next";
+import {Link} from "react-router-dom";
 import {EnvelopeSimple, GithubLogo, LinkedinLogo, Lifebuoy, XLogo, InstagramLogo, ThreadsLogo} from "@phosphor-icons/react";
 import {Button} from "@/components/ui/button/button.tsx";
 import {Badge} from "@/components/ui/badge/badge.tsx";
 import {useScrollReveal} from "@/pages/home/hooks/useScrollReveal.ts";
-import {ADDRESS_LINE, BUSINESS_ACTIVITY, CONTACT_EMAIL, LEGAL_NAME, SUPPORT_EMAIL} from "@/lib/company.ts";
+import {InboxForm} from "@/components/inbox-form.tsx";
+import {ADDRESS_LINE, BUSINESS_ACTIVITY, LEGAL_NAME, SUPPORT_ROUTE} from "@/lib/company.ts";
 
 const socials = [
   {label: "GitHub", href: "https://github.com/Im-Fran", Icon: GithubLogo},
@@ -21,15 +23,17 @@ const socials = [
  * in it that names the company behind the work. It is read from `@/lib/company.ts` for the same
  * reason the footer is — one address, everywhere.
  *
- * Support has its own address beside it. It is the only support channel the site has — there is no
- * ticket form — so it sits where somebody looking for help would already be looking, with a subject
- * filled in so the message lands in the support inbox already saying what it is about.
+ * There is no email address here, on purpose: the form is the way in. A printed mailbox is read by
+ * every scraper, and this one received more spam than mail. The message is delivered to an inbox
+ * the browser never learns the address of.
+ *
+ * Support has its own form beside it, on its own page and delivered to its own inbox, so it sits
+ * where somebody looking for help would already be looking.
  */
 export const Contact = () => {
   const {t} = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal(sectionRef);
-  const supportHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t("contact:support.subject"))}`;
 
   return (
     <section id="contact" ref={sectionRef} className="relative overflow-hidden">
@@ -46,12 +50,7 @@ export const Contact = () => {
           {t("contact:title")}
         </h2>
 
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
-          className="reveal inline-block border-b border-accent-500 text-2xl sm:text-3xl text-text pb-1 mb-10"
-        >
-          {CONTACT_EMAIL}
-        </a>
+        <InboxForm kind="contact" className="reveal mb-12 w-full max-w-xl text-left"/>
 
         <div
           aria-labelledby="contact-support-title"
@@ -67,10 +66,10 @@ export const Contact = () => {
               {t("contact:support.body")}
             </p>
             <Button asChild variant="secondary" size="sm">
-              <a href={supportHref}>
+              <Link to={SUPPORT_ROUTE}>
                 <EnvelopeSimple size={16} aria-hidden/>
-                {SUPPORT_EMAIL}
-              </a>
+                {t("contact:support.cta")}
+              </Link>
             </Button>
           </div>
         </div>

@@ -1314,7 +1314,7 @@
       "actor": {
         "what": "Shows only what one person did.",
         "how": "Type their email. The service's automatic changes have no author.",
-        "example": "fran@franciscosolis.cl"
+        "example": "name@example.com"
       },
       "from": {
         "what": "The first day included.",

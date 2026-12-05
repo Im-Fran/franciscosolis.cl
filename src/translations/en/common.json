@@ -32,5 +32,6 @@
     "form_on_save": "What happens when you save",
     "required": "required",
     "required_legend": "Required"
-  }
+  },
+  "footer_contact": "Contact form"
 }

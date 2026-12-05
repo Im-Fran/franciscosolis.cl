@@ -1,7 +1,8 @@
 import {useTranslation} from "react-i18next";
 import {useProductPage} from "@/pages/product/product-context.ts";
 import {ProductProse} from "@/pages/product/components/product-prose.tsx";
-import {SUPPORT_EMAIL} from "@/lib/company.ts";
+import {Link} from "react-router-dom";
+import {SUPPORT_ROUTE} from "@/lib/company.ts";
 
 /**
  * The Contact tab: how to reach whoever maintains this product.
@@ -10,8 +11,9 @@ import {SUPPORT_EMAIL} from "@/lib/company.ts";
  * pixels above this text and in view the whole time — repeating them at the bottom of the tab said
  * the same thing twice rather than giving a visitor anywhere new to go.
  *
- * Under it, always, the site-wide support address: it is the one channel every product shares, so
- * a product whose editor wrote nothing here still leaves the visitor somewhere to write to.
+ * Under it, always, a link to the site-wide support form, with this product already named: it is the
+ * one channel every product shares, so a product whose editor wrote nothing here still leaves the
+ * visitor somewhere to ask.
  */
 export const ProductContact = () => {
   const {t} = useTranslation(["product"]);
@@ -27,12 +29,12 @@ export const ProductContact = () => {
       )}
       <p className="text-center text-sm text-neutral-400">
         {t("product:contact.support")}{" "}
-        <a
-          href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(product.name)}`}
+        <Link
+          to={`${SUPPORT_ROUTE}?product=${encodeURIComponent(product.name)}`}
           className="text-accent-300 underline underline-offset-4 hover:text-text"
         >
-          {SUPPORT_EMAIL}
-        </a>
+          {t("product:contact.support_link")}
+        </Link>
       </p>
     </div>
   );
