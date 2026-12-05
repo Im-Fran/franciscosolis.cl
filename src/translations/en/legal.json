@@ -13,8 +13,9 @@
     "rut": "Chilean tax ID (RUT)",
     "activity": "Line of business",
     "address": "Registered address",
-    "email": "Contact email",
+    "email": "Contact",
     "jurisdiction": "Jurisdiction",
-    "jurisdiction_value": "Ordinary courts of justice of Santiago, Chile"
+    "jurisdiction_value": "Ordinary courts of justice of Santiago, Chile",
+    "email_value": "Contact form"
   }
 }

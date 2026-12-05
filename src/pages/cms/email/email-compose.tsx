@@ -260,7 +260,7 @@ export const EmailCompose = () => {
                       disabled={send.pending}
                       aria-invalid={errors.from ? true : undefined}
                       onChange={(event) => setFrom(event.target.value)}
-                      placeholder="hola@franciscosolis.cl"
+                      placeholder="name@example.com"
                     />
                   </Field>
 
@@ -279,7 +279,7 @@ export const EmailCompose = () => {
                       disabled={send.pending}
                       aria-invalid={errors.reply_to ? true : undefined}
                       onChange={(event) => setReplyTo(event.target.value)}
-                      placeholder="hola@franciscosolis.cl"
+                      placeholder="name@example.com"
                     />
                   </Field>
                 </div>

@@ -57,16 +57,18 @@ export const ADDRESS = {
 /** El domicilio en una línea, que es como lo muestran el footer y las páginas legales. */
 export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.district}, ${ADDRESS.city}, ${ADDRESS.country}`;
 
-/** El correo por el que se ejercen los derechos y se responden las consultas legales. */
-export const CONTACT_EMAIL = "fsolism@franciscosolis.cl";
-
 /**
- * El correo de soporte: un grupo de Google, no una casilla personal ni un sistema de tickets.
+ * Where somebody writes to the company: the contact form, on this same site.
  *
- * Es el único canal de soporte del sitio. Quien necesita ayuda con una app, una compra o una
- * descarga escribe aquí, y la respuesta llega por el mismo hilo de correo.
+ * Deliberately a route and not an address. A mailbox printed on a page, in the footer or in the page's
+ * structured data is a mailbox every scraper reads, and this one used to receive more spam than
+ * mail. The form delivers to an inbox that is configured as a secret on the API and never reaches
+ * the browser. The form also answers privacy requests and legal questions.
  */
-export const SUPPORT_EMAIL = "soporte@franciscosolis.cl";
+export const CONTACT_ROUTE = "/contact";
+
+/** Support has a form of its own, delivered to its own inbox, so help requests are not lost among enquiries. */
+export const SUPPORT_ROUTE = "/support";
 
 export const WEBSITE = "https://franciscosolis.cl";
 
@@ -97,8 +99,8 @@ export const COMPANY = {
   businessActivity: BUSINESS_ACTIVITY,
   address: ADDRESS,
   addressLine: ADDRESS_LINE,
-  email: CONTACT_EMAIL,
-  supportEmail: SUPPORT_EMAIL,
+  contactRoute: CONTACT_ROUTE,
+  supportRoute: SUPPORT_ROUTE,
   website: WEBSITE,
   emailDomain: EMAIL_DOMAIN,
   socials: SOCIALS,

@@ -12,6 +12,7 @@ import {customAppsRoutes} from "@/pages/custom-apps/custom-apps-routes.tsx";
 import {legacyProductRoutes, productRoutes} from "@/pages/product/product-routes.tsx";
 import {CmsLegacyRedirect} from "@/pages/cms/components/legacy-redirect.tsx";
 import {Legal} from "@/pages/legal/lazy-screens.tsx";
+import {Contact, Support} from "@/pages/contact/lazy-screens.tsx";
 import {MaintenanceApproval} from "@/pages/maintenance-approval/lazy-screens.tsx";
 
 const routes = [
@@ -35,6 +36,23 @@ const routes = [
         element: (
           <Suspense fallback={<AuthLoading/>}>
             <Legal/>
+          </Suspense>
+        ),
+      },
+      /* The public forms: contact, and support (a form of its own, delivered to its own inbox) */
+      {
+        path: "contact",
+        element: (
+          <Suspense fallback={<AuthLoading/>}>
+            <Contact/>
+          </Suspense>
+        ),
+      },
+      {
+        path: "support",
+        element: (
+          <Suspense fallback={<AuthLoading/>}>
+            <Support/>
           </Suspense>
         ),
       },

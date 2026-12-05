@@ -210,7 +210,7 @@ export const AuditLog = () => {
               id="audit-actor"
               value={actor}
               onChange={(change) => filter(() => setActor(change.target.value))}
-              placeholder="fran@franciscosolis.cl"
+              placeholder="name@example.com"
             />
           </Field>
           <Field label={t("custom_apps:audit.filters.from")} htmlFor="audit-from" help={help.field("audit.filter_help.from")}>

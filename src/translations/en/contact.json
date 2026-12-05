@@ -6,7 +6,47 @@
   "location": "Santiago, Chile",
   "support": {
     "title": "Need help with one of my apps?",
-    "body": "Support is by email. Write to the address below with the app's name and, if it is about a purchase, its payment reference — the reply comes back in the same thread.",
-    "subject": "Support request"
+    "body": "Tell me which app it is about and what is happening, and, if it is about a purchase, its payment reference. The reply comes by email.",
+    "kicker": "Support",
+    "page_title": "Ask for help",
+    "cta": "Ask for help",
+    "not_support": "Is it not about a support issue?",
+    "contact_link": "Write through the contact form"
+  },
+  "page": {
+    "back": "Back to home",
+    "title": "Write to me",
+    "lead": "Tell me about your project, ask a question, or send a privacy or legal request. I read every message and reply by email.",
+    "support_hint": "Need help with one of my apps, a purchase or a download?",
+    "support_link": "Open a support request"
+  },
+  "form": {
+    "name": "Your name",
+    "email": "Your email",
+    "email_hint": "Only used to reply to you.",
+    "subject": "Subject",
+    "send": "Send message",
+    "sending": "Sending…",
+    "privacy": "Your details are used only to answer this message.",
+    "leave_empty": "Leave this field empty",
+    "contact": {
+      "message": "Message",
+      "message_hint": "At least 10 characters.",
+      "sent_title": "Message sent",
+      "sent_body": "Thanks for writing. I will reply to the address you gave me."
+    },
+    "support": {
+      "message": "What do you need help with?",
+      "message_hint": "Include the app's name and, for a purchase, its payment reference.",
+      "sent_title": "Support request sent",
+      "sent_body": "Thanks. I will answer by email, at the address you gave me."
+    },
+    "errors": {
+      "invalid": "Some of the fields are not valid. Check them and try again.",
+      "challenge": "The verification did not pass. Try again.",
+      "challenge_unavailable": "The verification could not load. Reload the page and try again.",
+      "rate_limited": "Too many messages in a short time. Try again in a minute.",
+      "unavailable": "The message could not be sent right now. Try again in a few minutes."
+    }
   }
 }

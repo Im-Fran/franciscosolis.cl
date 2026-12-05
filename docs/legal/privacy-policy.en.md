@@ -2,7 +2,7 @@
 
 The controller of the personal data collected through this site is **DESARROLLO Y MANTENCION DE SERVICIOS INFORMATICOS FRANCISCO SOLIS MATURANA E.I.R.L.**, Chilean tax ID (RUT) 78.473.345-9, a sole proprietorship company (*empresa individual de responsabilidad limitada*) incorporated in Chile, whose line of business is the development and maintenance of IT services, with registered offices at Av. Irarrázaval 2401, Office 607, Ñuñoa, Santiago, Chile.
 
-Privacy contact: fsolism@franciscosolis.cl.
+Privacy contact: the contact form at https://franciscosolis.cl/contact.
 
 This Policy is governed by Chilean Law No. 19,628 on the Protection of Private Life and Law No. 21,719 on the protection and processing of personal data.
 
@@ -52,7 +52,7 @@ Data is kept for as long as the purpose that motivated its collection lasts and,
 
 ## 10. Your rights
 
-You may exercise your rights of access, rectification, erasure, objection, portability and blocking at any time, and withdraw any consent given, by writing to fsolism@franciscosolis.cl.
+You may exercise your rights of access, rectification, erasure, objection, portability and blocking at any time, and withdraw any consent given, through the contact form at https://franciscosolis.cl/contact.
 
 The Company will respond within the statutory deadlines. You may also lodge a complaint with the competent supervisory authority under Law No. 21,719.
 
@@ -71,4 +71,4 @@ This Policy may be updated from time to time. The version in force is the one pu
 **DESARROLLO Y MANTENCION DE SERVICIOS INFORMATICOS FRANCISCO SOLIS MATURANA E.I.R.L.**
 RUT 78.473.345-9
 Av. Irarrázaval 2401, Office 607, Ñuñoa, Santiago, Chile
-fsolism@franciscosolis.cl
+https://franciscosolis.cl/contact

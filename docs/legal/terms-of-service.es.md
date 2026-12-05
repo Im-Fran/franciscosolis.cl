@@ -2,7 +2,7 @@
 
 Este sitio y los servicios asociados al dominio `franciscosolis.cl` son operados por **DESARROLLO Y MANTENCION DE SERVICIOS INFORMATICOS FRANCISCO SOLIS MATURANA E.I.R.L.** (en adelante, "la Empresa", "FranciscoSolis" o "nosotros"), RUT 78.473.345-9, empresa individual de responsabilidad limitada constituida y domiciliada en Chile, con giro de desarrollo y mantención de servicios informáticos y domicilio comercial en Av. Irarrázaval 2401, Oficina 607, Ñuñoa, Santiago, Chile.
 
-Cualquier comunicación relativa a estos Términos puede dirigirse a fsolism@franciscosolis.cl.
+Cualquier comunicación relativa a estos Términos puede enviarse a través del formulario de contacto en https://franciscosolis.cl/contact.
 
 ## 2. Aceptación de los Términos
 
@@ -77,4 +77,4 @@ Ante cualquier consulta relacionada con estos Términos de Servicio:
 **DESARROLLO Y MANTENCION DE SERVICIOS INFORMATICOS FRANCISCO SOLIS MATURANA E.I.R.L.**
 RUT 78.473.345-9
 Av. Irarrázaval 2401, Oficina 607, Ñuñoa, Santiago, Chile
-fsolism@franciscosolis.cl
+https://franciscosolis.cl/contact
