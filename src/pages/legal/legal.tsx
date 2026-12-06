@@ -11,7 +11,7 @@ import {SectionError} from "@/pages/home/components/section-state.tsx";
 import {
   ADDRESS_LINE,
   BUSINESS_ACTIVITY,
-  CONTACT_EMAIL,
+  CONTACT_ROUTE,
   LEGAL_NAME,
   RUT,
   TRADE_NAME,
@@ -246,12 +246,12 @@ export const Legal = () => {
 
             <dt className="text-neutral-500">{t("legal:entity.email")}</dt>
             <dd>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
+              <Link
+                to={CONTACT_ROUTE}
                 className="text-accent-300 hover:text-text transition-colors"
               >
-                {CONTACT_EMAIL}
-              </a>
+                {t("legal:entity.email_value")}
+              </Link>
             </dd>
 
             <dt className="text-neutral-500">{t("legal:entity.jurisdiction")}</dt>

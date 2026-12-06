@@ -1314,7 +1314,7 @@
       "actor": {
         "what": "Muestra solo lo que hizo una persona.",
         "how": "Escribe su correo. Los cambios automáticos del servicio no tienen autor.",
-        "example": "fran@franciscosolis.cl"
+        "example": "name@example.com"
       },
       "from": {
         "what": "El primer día que se incluye.",

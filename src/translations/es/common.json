@@ -32,5 +32,6 @@
     "form_on_save": "Qué pasa al guardar",
     "required": "obligatorio",
     "required_legend": "Obligatorio"
-  }
+  },
+  "footer_contact": "Formulario de contacto"
 }

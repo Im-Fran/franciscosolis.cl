@@ -2,7 +2,7 @@
 
 El responsable del tratamiento de los datos personales recogidos a través de este sitio es **DESARROLLO Y MANTENCION DE SERVICIOS INFORMATICOS FRANCISCO SOLIS MATURANA E.I.R.L.**, RUT 78.473.345-9, empresa individual de responsabilidad limitada constituida en Chile, con giro de desarrollo y mantención de servicios informáticos y domicilio comercial en Av. Irarrázaval 2401, Oficina 607, Ñuñoa, Santiago, Chile.
 
-Canal de contacto para materias de privacidad: fsolism@franciscosolis.cl.
+Canal de contacto para materias de privacidad: el formulario de contacto en https://franciscosolis.cl/contact.
 
 Esta Política se rige por la Ley N° 19.628 sobre Protección de la Vida Privada y por la Ley N° 21.719 que regula la protección y el tratamiento de los datos personales.
 
@@ -52,7 +52,7 @@ Los datos se conservan mientras dure la finalidad que motivó su recolección y,
 
 ## 10. Derechos del titular
 
-El titular puede ejercer en cualquier momento sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, así como revocar el consentimiento otorgado, escribiendo a fsolism@franciscosolis.cl.
+El titular puede ejercer en cualquier momento sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo, así como revocar el consentimiento otorgado, a través del formulario de contacto en https://franciscosolis.cl/contact.
 
 La Empresa responderá dentro de los plazos legales. El titular puede además reclamar ante la autoridad de control competente conforme a la Ley N° 21.719.
 
@@ -71,4 +71,4 @@ Esta Política puede actualizarse periódicamente. La versión vigente es la pub
 **DESARROLLO Y MANTENCION DE SERVICIOS INFORMATICOS FRANCISCO SOLIS MATURANA E.I.R.L.**
 RUT 78.473.345-9
 Av. Irarrázaval 2401, Oficina 607, Ñuñoa, Santiago, Chile
-fsolism@franciscosolis.cl
+https://franciscosolis.cl/contact

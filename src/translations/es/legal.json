@@ -13,8 +13,9 @@
     "rut": "RUT",
     "activity": "Giro",
     "address": "Domicilio",
-    "email": "Correo de contacto",
+    "email": "Contacto",
     "jurisdiction": "Jurisdicción",
-    "jurisdiction_value": "Tribunales ordinarios de justicia de Santiago, Chile"
+    "jurisdiction_value": "Tribunales ordinarios de justicia de Santiago, Chile",
+    "email_value": "Formulario de contacto"
   }
 }

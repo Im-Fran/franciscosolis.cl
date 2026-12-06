@@ -3,7 +3,7 @@ import {Link} from "react-router-dom";
 import {MapPin} from "@phosphor-icons/react";
 import {BrandLockup} from "@/components/brand";
 import {AccessibilityLauncher} from "@/components/a11y";
-import {ADDRESS_LINE, BUSINESS_ACTIVITY, CONTACT_EMAIL, LEGAL_NAME, RUT} from "@/lib/company.ts";
+import {ADDRESS_LINE, BUSINESS_ACTIVITY, CONTACT_ROUTE, LEGAL_NAME, RUT} from "@/lib/company.ts";
 
 /**
  * The foot of every page, and the one place on the site that identifies who operates it.
@@ -37,12 +37,12 @@ const Footer = () => {
         {RUT && <span>{t("common:company_rut", {rut: RUT})}</span>}
         <span>{BUSINESS_ACTIVITY}</span>
         <span>{ADDRESS_LINE}</span>
-        <a
-          href={`mailto:${CONTACT_EMAIL}`}
+        <Link
+          to={CONTACT_ROUTE}
           className="hover:text-text transition-colors sm:self-start"
         >
-          {CONTACT_EMAIL}
-        </a>
+          {t("common:footer_contact")}
+        </Link>
       </address>
 
       <div className="container mx-auto px-4 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">

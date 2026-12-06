@@ -6,7 +6,47 @@
   "location": "Santiago, Chile",
   "support": {
     "title": "¿Necesitas ayuda con alguna de mis apps?",
-    "body": "El soporte es por correo. Escribe a la dirección de abajo indicando el nombre de la app y, si es por una compra, su referencia de pago: la respuesta te llega en el mismo hilo.",
-    "subject": "Solicitud de soporte"
+    "body": "Cuéntame de qué app se trata y qué está pasando y, si es por una compra, su referencia de pago. La respuesta te llega por correo.",
+    "kicker": "Soporte",
+    "page_title": "Pide ayuda",
+    "cta": "Pedir ayuda",
+    "not_support": "¿No es un tema de soporte?",
+    "contact_link": "Escribe por el formulario de contacto"
+  },
+  "page": {
+    "back": "Volver al inicio",
+    "title": "Escríbeme",
+    "lead": "Cuéntame de tu proyecto, haz una pregunta o envía una solicitud de privacidad o legal. Leo cada mensaje y respondo por correo.",
+    "support_hint": "¿Necesitas ayuda con una de mis apps, una compra o una descarga?",
+    "support_link": "Abrir una solicitud de soporte"
+  },
+  "form": {
+    "name": "Tu nombre",
+    "email": "Tu correo",
+    "email_hint": "Solo se usa para responderte.",
+    "subject": "Asunto",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "privacy": "Tus datos se usan solo para responder este mensaje.",
+    "leave_empty": "Deja este campo vacío",
+    "contact": {
+      "message": "Mensaje",
+      "message_hint": "Al menos 10 caracteres.",
+      "sent_title": "Mensaje enviado",
+      "sent_body": "Gracias por escribir. Responderé al correo que indicaste."
+    },
+    "support": {
+      "message": "¿En qué necesitas ayuda?",
+      "message_hint": "Indica el nombre de la app y, si es por una compra, su referencia de pago.",
+      "sent_title": "Solicitud de soporte enviada",
+      "sent_body": "Gracias. Responderé por correo, a la dirección que indicaste."
+    },
+    "errors": {
+      "invalid": "Algunos campos no son válidos. Revísalos e inténtalo de nuevo.",
+      "challenge": "La verificación no pasó. Inténtalo de nuevo.",
+      "challenge_unavailable": "No se pudo cargar la verificación. Recarga la página e inténtalo de nuevo.",
+      "rate_limited": "Demasiados mensajes en poco tiempo. Inténtalo de nuevo en un minuto.",
+      "unavailable": "No se pudo enviar el mensaje en este momento. Inténtalo de nuevo en unos minutos."
+    }
   }
 }
