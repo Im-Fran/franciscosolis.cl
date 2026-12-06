@@ -5,8 +5,7 @@ import {EnvelopeSimple, GithubLogo, LinkedinLogo, Lifebuoy, XLogo, InstagramLogo
 import {Button} from "@/components/ui/button/button.tsx";
 import {Badge} from "@/components/ui/badge/badge.tsx";
 import {useScrollReveal} from "@/pages/home/hooks/useScrollReveal.ts";
-import {InboxForm} from "@/components/inbox-form.tsx";
-import {ADDRESS_LINE, BUSINESS_ACTIVITY, LEGAL_NAME, SUPPORT_ROUTE} from "@/lib/company.ts";
+import {ADDRESS_LINE, BUSINESS_ACTIVITY, CONTACT_ROUTE, LEGAL_NAME, SUPPORT_ROUTE} from "@/lib/company.ts";
 
 const socials = [
   {label: "GitHub", href: "https://github.com/Im-Fran", Icon: GithubLogo},
@@ -23,7 +22,7 @@ const socials = [
  * in it that names the company behind the work. It is read from `@/lib/company.ts` for the same
  * reason the footer is — one address, everywhere.
  *
- * There is no email address here, on purpose: the form is the way in. A printed mailbox is read by
+ * There is no email address here, on purpose: the form (on `/contact`) is the way in. A printed mailbox is read by
  * every scraper, and this one received more spam than mail. The message is delivered to an inbox
  * the browser never learns the address of.
  *
@@ -50,7 +49,12 @@ export const Contact = () => {
           {t("contact:title")}
         </h2>
 
-        <InboxForm kind="contact" className="reveal mb-12 w-full max-w-xl text-left"/>
+        <Button asChild size="lg" className="reveal mb-12">
+          <Link to={CONTACT_ROUTE}>
+            <EnvelopeSimple size={18} aria-hidden/>
+            {t("contact:write_me")}
+          </Link>
+        </Button>
 
         <div
           aria-labelledby="contact-support-title"

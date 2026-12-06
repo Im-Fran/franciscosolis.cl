@@ -1,6 +1,7 @@
 import {useTranslation} from "react-i18next";
 import {Link} from "react-router-dom";
 import {ArrowLeft, Lifebuoy} from "@phosphor-icons/react";
+import {SiteHeader} from "@/components/site-header.tsx";
 import {Button} from "@/components/ui/button/button.tsx";
 import {InboxForm} from "@/components/inbox-form.tsx";
 import {SUPPORT_ROUTE} from "@/lib/company.ts";
@@ -17,6 +18,8 @@ const ContactPage = () => {
   const {t} = useTranslation(["contact"]);
 
   return (
+    <>
+    <SiteHeader/>
     <section className="relative w-full overflow-hidden">
       <div className="container relative z-10 mx-auto max-w-2xl px-4 pt-32 pb-24">
         <Button asChild variant="ghost" size="sm" className="mb-10">
@@ -43,6 +46,7 @@ const ContactPage = () => {
         </p>
       </div>
     </section>
+    </>
   );
 };
 
