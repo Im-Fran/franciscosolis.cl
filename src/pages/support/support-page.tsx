@@ -1,6 +1,7 @@
 import {useTranslation} from "react-i18next";
 import {Link, useSearchParams} from "react-router-dom";
 import {ArrowLeft} from "@phosphor-icons/react";
+import {SiteHeader} from "@/components/site-header.tsx";
 import {Button} from "@/components/ui/button/button.tsx";
 import {InboxForm} from "@/components/inbox-form.tsx";
 import {CONTACT_ROUTE} from "@/lib/company.ts";
@@ -29,6 +30,8 @@ const SupportPage = () => {
   const product = readProduct(params.get("product"));
 
   return (
+    <>
+    <SiteHeader/>
     <section className="relative w-full overflow-hidden">
       <div className="container relative z-10 mx-auto max-w-2xl px-4 pt-32 pb-24">
         <Button asChild variant="ghost" size="sm" className="mb-10">
@@ -53,6 +56,7 @@ const SupportPage = () => {
         </p>
       </div>
     </section>
+    </>
   );
 };
 
