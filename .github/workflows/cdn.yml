@@ -51,7 +51,7 @@ jobs:
           fi
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Same pin as deploy-dev.yml, for the same reason: this repository has no `packageManager`.
       - name: Set up pnpm
