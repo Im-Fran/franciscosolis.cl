@@ -5,6 +5,7 @@
   "type": "module",
   "license": "GNU-GPL-3.0-or-later",
   "scripts": {
+    "release:tag": "node scripts/release-tag.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:dev": "tsc -b && CLOUDFLARE_ENV=dev vite build --mode dev",
