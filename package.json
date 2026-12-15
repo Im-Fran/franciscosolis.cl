@@ -60,7 +60,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",
     "babel-plugin-react-compiler": "^1.0.0",
-    "globals": "^17.8.0",
+    "globals": "^17.15.0",
     "oxlint": "^1.76.0",
     "tailwindcss": "^4.3.3",
     "typescript": "~7.0.2",
