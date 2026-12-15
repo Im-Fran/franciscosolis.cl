@@ -1,37 +1,41 @@
-name: Deploy (development)
+name: Deploy
 
-# Deploys the development site: `franciscosolis-dev`, on dev.franciscosolis.cl, built against the
-# `-dev` half of the API at api-dev.franciscosolis.cl.
+# Deploys the site when a tag is pushed — and only then, never on a push to a branch.
 #
-# Production is deployed by Cloudflare's Git integration, which this repository does not configure.
-# That integration runs a plain `wrangler deploy` with no way to pass `--env dev`, and its settings
-# live in the dashboard where a pull request cannot see them — so the development deploy is the
-# half that can live in git, and does.
+#   v1.4.0      → production   (`franciscosolis`, on franciscosolis.cl)
+#   v1.4.0.dev  → development  (`franciscosolis-dev`, on dev.franciscosolis.cl, built against
+#                               api-dev.franciscosolis.cl)
 #
-# The one thing worth knowing: which API this site talks to is decided by the *build*, not by the
-# Worker. The base URLs are Vite variables compiled into the bundle, so `build:dev` (which loads
-# `.env.dev`) and `deploy:dev` (which selects `env.dev` in wrangler.jsonc) are two halves of the
-# same decision. Running one without the other puts the production bundle on dev.franciscosolis.cl,
-# which looks like it works right up until a test writes to the real database.
+# A tag ending in `.dev` is the development site; anything else is production. The tagged commit
+# must already be on `dev`. Tags are immutable (a repository ruleset), so a failed run is re-run
+# from the Actions tab — "Run workflow" on the tag — or replaced by a new tag.
 #
-# Until the `prd` branch exists, this runs on the same push to `dev` that ships production. That is
-# deliberate and temporary: today `dev` is the default branch and releases both.
+# This replaces Cloudflare's Git integration for production: disable it in the dashboard, or every
+# push to the connected branch deploys a second time.
+#
+# Which API the site talks to is decided by the *build*, not by the Worker: the base URLs are Vite
+# variables compiled into the bundle. `build:dev` (which loads `.env.dev`) and `deploy:dev` (which
+# selects `env.dev` in wrangler.jsonc) are two halves of one decision, which is why both take the
+# same suffix here — running one without the other puts the production bundle on
+# dev.franciscosolis.cl, which looks fine right up until a test writes to the real database.
 
 on:
   push:
-    branches: [dev]
+    tags: ['v[0-9]*']
+  # Re-run a deploy without a new tag: pick the tag in "Use workflow from".
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# One deploy per target at a time, never cancelled in flight.
 concurrency:
-  group: deploy-dev
+  group: deploy-${{ endsWith(github.ref_name, '.dev') && 'dev' || 'prod' }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    name: deploy franciscosolis-dev
+    name: deploy ${{ endsWith(github.ref_name, '.dev') && 'development' || 'production' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -51,13 +55,35 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The tag reaches the shell through `env:`, never interpolated into the script.
+      - name: Resolve target
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$REF_TYPE" != "tag" ]; then
+            echo "::error::Deploys run from a tag. Pick a tag in \"Use workflow from\", not a branch."
+            exit 1
+          fi
+          if ! printf '%s' "$TAG" | grep -Eq '^[A-Za-z0-9.+_-]+$'; then
+            echo "::error::The tag contains characters outside [A-Za-z0-9.+_-]."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/dev; then
+            echo "::error::The tagged commit is not on dev. Merge it first, then tag."
+            exit 1
+          fi
+          case "$TAG" in
+            *.dev) echo "TARGET=development" >> "$GITHUB_ENV"; echo "S=:dev" >> "$GITHUB_ENV" ;;
+            *)     echo "TARGET=production"  >> "$GITHUB_ENV"; echo "S=" >> "$GITHUB_ENV" ;;
+          esac
 
       # The version is pinned here rather than inherited, because this repository has no
-      # `packageManager` field in its package.json — and with neither, the action stops with
-      # "No pnpm version is specified" before it installs anything. (The API monorepo does carry
-      # that field, which is why the same three lines work there and not here.) Keep this in step
-      # with the pnpm that produced pnpm-lock.yaml: `--frozen-lockfile` below is what fails if
-      # they drift apart, which is the right place for that to surface.
+      # `packageManager` field — and with neither, the action stops with "No pnpm version is
+      # specified". Keep it in step with the pnpm that produced pnpm-lock.yaml.
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -75,18 +101,22 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
-      # Loads `.env.dev`, so every VITE_*_BASE_URL in the bundle names api-dev.franciscosolis.cl.
       - name: Build
-        run: pnpm run build:dev
+        run: pnpm run "build$S"
 
       - name: Deploy
-        run: pnpm run deploy:dev
+        run: pnpm run "deploy$S"
 
       - name: Record what is deployed
         run: |
           {
-            echo '## Development site'
+            echo "## Deployed ${GITHUB_REF_NAME} → $TARGET"
             echo
-            echo '- Front-end: https://dev.franciscosolis.cl'
-            echo '- API it talks to: https://api-dev.franciscosolis.cl'
+            if [ "$TARGET" = development ]; then
+              echo '- Front-end: https://dev.franciscosolis.cl'
+              echo '- API it talks to: https://api-dev.franciscosolis.cl'
+            else
+              echo '- Front-end: https://franciscosolis.cl'
+              echo '- API it talks to: https://api.franciscosolis.cl'
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
