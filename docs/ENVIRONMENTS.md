@@ -8,7 +8,7 @@ This site is deployed twice, from the same code, against two different APIs.
 | Hostname | `franciscosolis.cl` | `dev.franciscosolis.cl` |
 | API it talks to | `api.franciscosolis.cl` | `api-dev.franciscosolis.cl` |
 | Built with | `pnpm run build` | `pnpm run build:dev` |
-| Deployed by | Cloudflare's Git integration (dashboard) | `.github/workflows/deploy-dev.yml` |
+| Deployed by | `.github/workflows/deploy.yml` on a `vX.Y.Z` tag | the same workflow on a `vX.Y.Z.dev` tag |
 
 The `-dev` suffix is not typed anywhere. `wrangler.jsonc` declares a named environment called
 `dev`, and Wrangler appends the environment name to the Worker name.
@@ -50,9 +50,10 @@ secret and its own redirect URIs. They are registered from the API repository
 Your production account does not exist on dev, and no amount of testing on dev can touch it. That
 is the point.
 
-## Where the `prd` branch fits
+## Deploys
 
-Today `dev` is the default branch and a push to it releases both: Cloudflare's Git integration
-builds production from it, and `deploy-dev.yml` deploys the development site. Once a `prd` branch
-exists, production moves behind it — a dashboard change on the Workers Builds configuration — and
-nothing here moves with it. `deploy-dev.yml` already watches `dev` and only `dev`.
+Nothing deploys on a push. `.github/workflows/deploy.yml` runs when a tag is pushed, and the tag picks
+the stack: `v1.4.0` deploys **production**, `v1.4.0.dev` (a tag ending in `.dev`) deploys **development**.
+The tagged commit must already be on `dev`. Tags are immutable (the `Release Tags` ruleset), so a failed
+deploy is re-run from the Actions tab on that tag, or replaced by a new one. This replaces Cloudflare's
+Git integration for production: disable it in the dashboard, or each push to its branch deploys twice.
