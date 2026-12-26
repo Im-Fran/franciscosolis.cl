@@ -1,0 +1,56 @@
+name: CI
+
+# Runs lint and both builds before a change reaches `dev`, so an error shows up on the pull request
+# instead of on a release tag (tags are immutable, so a broken one cannot be reused).
+# deploy.yml repeats lint and the build of its target before it ships.
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+  workflow_dispatch:
+
+# A new push to the same branch makes the in-flight run obsolete. Runs on `dev` are left to finish.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/dev' }}
+
+permissions:
+  contents: read
+
+jobs:
+  # The job name is the status check that branch protection can require.
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Keep the version in step with deploy.yml and cdn.yml.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.0
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+
+      # Type-checks (`tsc -b`) and bundles with the production API URLs.
+      - name: Build (production)
+        run: pnpm run build
+
+      # The development bundle reads `.env.dev`, so it is a second build worth checking.
+      - name: Build (development)
+        run: pnpm run build:dev

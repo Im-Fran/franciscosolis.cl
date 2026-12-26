@@ -52,6 +52,10 @@ is the point.
 
 ## Deploys
 
+`.github/workflows/ci.yml` runs lint, `build` and `build:dev` on every pull request and on every push to
+`dev`. The deploy workflow runs lint and the target's build again, and stops before deploying if either
+fails.
+
 Nothing deploys on a push. `.github/workflows/deploy.yml` runs when a tag is pushed, and the tag picks
 the stack: `v1.4.0` deploys **production**, `v1.4.0.dev` (a tag ending in `.dev`) deploys **development**.
 The tagged commit must already be on `dev`. Tags are immutable (the `Release Tags` ruleset), so a failed
