@@ -24,5 +24,6 @@ talking to the API in `api.franciscosolis.cl`. See `docs/ENVIRONMENTS.md`.
 
 - `dev` is the default branch; never push to it directly. Branches are `im-fran/<type>/<kebab>`,
   commits are Conventional Commits, PRs are merged with a merge commit.
+- CI (`.github/workflows/ci.yml`) runs lint, `build` and `build:dev` on pull requests and `dev`.
 - Nothing deploys on a push. Pushing a tag does: `vX.Y.Z` → production, `vX.Y.Z.dev` → development
   (`.github/workflows/deploy.yml`). Tags are immutable.
