@@ -221,8 +221,8 @@ src/lib/cms/
   json.ts          reading and writing the free-form `data` object
   content.ts       the *public* half of the same API — no auth, no session — which is what the
                    landing page and /legal render themselves from
-  landing.ts       what the landing page knows about the CMS's shape: the toolbox categories it
-                   can label, and how a timeline entry's period is derived from its dates
+  landing.ts       what the landing page knows about the CMS's shape: which projects have a shop on
+                   the street, and how a timeline entry's period is derived from its dates
 
 src/lib/prose/
   markdown.ts      the sanitized markdown renderer and the prose styles for a preview
@@ -279,16 +279,14 @@ changes, the escaping has to come back with it.
 
 ## The landing page reads this API too
 
-Everything the portfolio shows — the projects, the toolbox, the timeline, both legal documents —
-comes from the CMS's **public** routes, which need no session and only ever return `published`
-entries. `src/lib/cms/content.ts` is that client, deliberately separate from `client.ts`: importing
+The projects behind the home page's shops, its timeline and both legal documents come from the
+CMS's **public** routes, which need no session and only ever return `published` entries. `src/lib/cms/content.ts` is that client, deliberately separate from `client.ts`: importing
 the editorial one builds the CMS's whole auth stack, and a visitor reading the portfolio has no
 business holding a second session to see a list of projects.
 
 | Section | Reads |
 | --- | --- |
-| Projects | `GET /content/projects`, split on `featured` into the carousel and the grid |
-| Toolbox | `GET /content/skills`, folded by `data.category` and then by `subtitle` |
+| Shops | `GET /content/projects`, matched by slug to the buildings on the street |
 | Timeline | `GET /content/{experience,education,certifications}`, merged and sorted by date |
 | `/legal` | `GET /legal` for the tabs, `GET /legal/{slug}` for the Markdown |
 
@@ -300,16 +298,16 @@ Three things follow from that, and they are the parts worth not re-deriving:
   disagree about which language is on screen. The service resolves the overrides and answers with
   plain fields plus a `locale` saying which language actually came back; `/legal` reads it to label
   an untranslated document instead of implying it is not one.
-- **What each section knows about the content model lives in `landing.ts`,** and it is always a
-  filter, never a source. A skill whose `data.category` this page has no icon for is skipped rather
-  than rendered as an unnamed card, so the CMS can grow a category without the site breaking on it.
-  The timeline's period labels are derived from `started_at`/`ended_at` there too, which is why
+- **What each section knows about the content model lives in `landing.ts`.** The shops are the one
+  part that does not grow by itself: each is a building modelled by hand, so a new project in the CMS
+  does not open one. The CMS decides the name and the link of the ones there are, by slug
+  (`taschino`, `mi-utem`, `clima-space`, `cotizacion-digital`), over defaults that keep the street
+  standing without it. CotizacionDigital links to the contact form whatever its entry says, until its
+  copy stops calling it "in development". The timeline's period labels are derived from `started_at`/`ended_at` there too, which is why
   "2023 — Present" becomes "2023 — 2026" in both languages the day an editor sets an end date.
-- **A section that fails says so, alone.** The page used to be static, so it could not fail;
-  reading from an API buys editable content at the cost of that. Each section renders placeholder
-  cards while it loads — so the page does not reflow under the reader as each one lands — and one
-  line with a retry when it does not. A failure is scoped to its own section: the three read
-  different collections, and one being unreachable is no reason to blank the other two.
+- **A failure stays where it happened.** The timeline renders a placeholder while it loads and one
+  line with a retry when it does not; the shops fall back to their defaults without saying anything,
+  since nothing is missing.
 
 `/legal` is lazy-loaded from `router.tsx` for a related reason: rendering the CMS's Markdown pulls
 in a parser and a sanitizer, around 25 kB gzipped that every visitor of the landing page would
