@@ -1,0 +1,470 @@
+/*
+ * The home page. Its cards, header, bar and footer are always white: what is behind them follows the
+ * time of day in Santiago, not the visitor's theme. Everything else on the site keeps the theme.
+ *
+ * Sizes are in rem so the text-size preference scales them.
+ */
+.fs-home,
+.fs-home-footer {
+  --home-ink: #2b1b3d;
+  --home-sun: #ffd05a;
+  --home-coral: #b8341a;
+  --home-iris: #5a3f86;
+  --home-soft: #5f5270;
+  font-family: var(--font-home);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+html[data-fs-contrast="high"] :is(.fs-home, .fs-home-footer) {
+  --home-ink: #000;
+  --home-coral: #7a1500;
+  --home-iris: #3a1470;
+  --home-soft: #1a1a1a;
+}
+
+/* Keeps a focused element clear of the bar at the bottom. */
+html:has(.fs-home) {
+  scroll-padding-bottom: 6.25rem;
+}
+
+.fs-home {
+  flex: 1;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--home-sun);
+  color: var(--home-ink);
+}
+
+.fs-home[data-night] {
+  background-color: #2c1f5c;
+}
+
+.fs-home :is(.fs-light-surface),
+.fs-home-footer {
+  color: var(--home-ink);
+}
+
+.fs-home :is(h1, h2, h3) {
+  font-family: var(--font-home-display);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.fs-home h1 { font-size: clamp(min(3rem, 13.5vw), 7.4vw, 7rem); }
+.fs-home h2 { font-size: clamp(min(2.125rem, 10vw), 3.8vw, 3.5rem); }
+.fs-home h3 { font-size: 1.3125rem; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
+
+.fs-home-wrap {
+  width: min(1240px, 100% - clamp(32px, 8vw, 112px));
+  margin-inline: auto;
+}
+
+/* ---------- Focus ---------- */
+:is(.fs-home, .fs-home-footer) :focus-visible {
+  outline: 3px solid var(--home-iris);
+  outline-offset: 3px;
+}
+
+.fs-home[data-night] :is(.fs-home-hero, .fs-home-plaza) :focus-visible {
+  outline-color: var(--home-sun);
+}
+
+/* Inside a white pill, where the ring still has white on both sides. */
+.fs-home :is(.fs-home-brand, .fs-home-header nav > *, .fs-home-sky button):focus-visible {
+  outline-offset: -3px;
+}
+
+.fs-home .fs-home-sky button[aria-pressed="true"]:focus-visible,
+.fs-home .fs-home-cta:focus-visible {
+  outline-offset: 1px;
+}
+
+/* Running text, unlike a button's, starts at the left and fills its column. */
+.fs-home :is(h1, h2, h3, p, li) > .fs-stable { display: grid; justify-items: start; }
+.fs-home-card-link > .fs-stable { justify-items: start; }
+
+/* ---------- The street ---------- */
+.fs-home-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* The large viewport, so a phone's address bar coming and going does not resize the street. */
+  height: 100lvh;
+}
+
+.fs-home-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  /* The crossfade between stops with reduced motion. Matches FADE_MS in create-scene.ts. */
+  transition: opacity 0.18s linear;
+  animation: fs-home-appear 0.6s ease-out;
+}
+
+/* That crossfade is what replaces the movement, so the site-wide rule must not cut it short. */
+html[data-fs-motion="reduced"] .fs-home .fs-home-scene canvas {
+  transition-duration: 0.18s !important;
+}
+
+@keyframes fs-home-appear {
+  from { opacity: 0; }
+}
+
+/* The sections let clicks through to the buildings behind them; what they hold does not. */
+.fs-home > section {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fs-home > section :is(a, button, .fs-home-card) {
+  pointer-events: auto;
+}
+
+/* ---------- Buttons ---------- */
+.fs-home-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.375rem;
+  padding: 0.5rem 1.75rem;
+  border-radius: 1.7rem;
+  background: var(--home-ink);
+  color: #fff;
+  font-weight: 650;
+  text-align: center;
+  box-shadow: 0 5px 0 rgb(43 27 61 / 0.28);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.fs-home-button:hover { transform: translateY(2px); box-shadow: 0 3px 0 rgb(43 27 61 / 0.28); }
+.fs-home-button:active { transform: translateY(5px); box-shadow: none; }
+.fs-home .fs-home-button-light { background: #fff; color: var(--home-ink); }
+
+.fs-home[data-night] :is(.fs-home-hero, .fs-home-plaza) .fs-home-button:not(.fs-home-button-light) {
+  background: var(--home-sun);
+  color: #2b1b3d;
+}
+
+.fs-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.625rem;
+}
+
+/* ---------- Header ---------- */
+.fs-home-header {
+  position: fixed;
+  inset: 14px 0 auto;
+  z-index: 50;
+  pointer-events: none;
+  /* The pills grow with the text only up to a point: past it they would not fit side by side. */
+  font-size: min(1.0625rem, 19.5px);
+}
+
+.fs-home-header > .fs-home-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fs-home-brand,
+.fs-home-header nav {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-radius: 28px;
+  pointer-events: auto;
+}
+
+.fs-home-brand { flex: none; padding: 0 20px 0 12px; }
+.fs-home-header nav { gap: 6px; padding: 0 6px 0 24px; font-weight: 600; }
+.fs-home-nav-link { padding: 12px 0; margin-right: 12px; white-space: nowrap; }
+.fs-home-nav-link:hover { color: var(--home-coral); }
+.fs-home .fs-home-cta { min-height: 44px; margin-left: 6px; padding: 0 20px; box-shadow: none; white-space: nowrap; }
+.fs-home-brand > :is(.fs-brand-narrow, .fs-brand-mark) { display: none; }
+
+.fs-home-icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fs-home-icon-button:hover { background: #f1eaf8; }
+
+@media (max-width: 1000px) {
+  .fs-home-header nav { padding-left: 6px; }
+  .fs-home-nav-link { display: none; }
+}
+
+/* Large text needs that room sooner. */
+@media (max-width: 1180px) {
+  html:is([data-fs-font-scale="lg"], [data-fs-font-scale="xl"]) .fs-home-header {
+    & nav { padding-left: 6px; }
+    & .fs-home-nav-link { display: none; }
+  }
+}
+
+@media (max-width: 700px) {
+  .fs-home-header { font-size: min(1.0625rem, 17px); }
+  .fs-home-header nav { gap: 2px; }
+  .fs-home .fs-home-cta { display: none; }
+  .fs-home-brand { padding: 0 14px 0 10px; }
+  .fs-home-brand > .fs-brand-wide { display: none; }
+  .fs-home-brand > .fs-brand-narrow { display: inline-flex; }
+}
+
+@media (max-width: 480px) {
+  /* The sign-in button is only its icon here (see `AccountCorner`). */
+  .fs-home-header button:has(> .fs-account-label) { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+
+  /* The bell and the menu take the room of the wordmark. */
+  .fs-home-header[data-signed-in] .fs-home-brand { padding: 0 12px; }
+  .fs-home-header[data-signed-in] .fs-brand-narrow { display: none; }
+  .fs-home-header[data-signed-in] .fs-brand-mark { display: block; }
+}
+
+@media (max-width: 375px) {
+  .fs-home-header .fs-home-brand { padding: 0 12px; }
+  .fs-home-header .fs-home-brand > .fs-brand-narrow { display: none; }
+  .fs-home-header .fs-home-brand > .fs-brand-mark { display: block; }
+}
+
+/* ---------- Intro and plaza: text straight over the street ---------- */
+.fs-home-hero { min-height: 135svh; padding-top: clamp(100px, 14svh, 170px); }
+.fs-home-plaza { min-height: 100svh; padding-top: clamp(110px, 17svh, 190px); }
+/* They bring their own space for the header, so a link to them undoes the page's scroll-padding-top. */
+:is(.fs-home-hero, .fs-home-plaza) { scroll-margin-top: -88px; }
+.fs-home-hero h1 { max-width: 9.4em; }
+.fs-home .fs-home-plaza h2 { max-width: 8em; font-size: clamp(min(2.875rem, 13vw), 7vw, 6.5rem); }
+.fs-home :is(.fs-home-hero, .fs-home-plaza) p:not(.sr-only) {
+  max-width: 27em;
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  font-weight: 500;
+}
+.fs-home .fs-home-plaza p { max-width: 23em; }
+
+.fs-home :is(.fs-home-hero, .fs-home-plaza) :is(h1, h2, p) { transition: color 0.5s; }
+/* Black rather than ink: at twilight it is the difference between reaching 4.5:1 and not. */
+.fs-home :is(.fs-home-hero, .fs-home-plaza) p { color: #000; }
+.fs-home[data-night] :is(.fs-home-hero, .fs-home-plaza) :is(h1, h2, p) { color: #fff; }
+
+/* ---------- Stops: a card pointing at its building ---------- */
+.fs-home-stop {
+  display: flex;
+  align-items: center;
+  min-height: 150svh;
+  padding-block: 7rem;
+}
+
+.fs-home-card {
+  position: relative;
+  width: min(28.75rem, 100%);
+  padding: clamp(1.5rem, 2.8vw, 2.5rem);
+  border-radius: 34px;
+}
+
+.fs-home-card-wide { width: min(38.75rem, 100%); }
+/* Reached from the header, a short card lands mid-screen rather than against the top. */
+.fs-home-card-short { scroll-margin-top: max(0px, 50svh - 88px - 10rem); }
+.fs-home-anchor { position: absolute; top: 0; }
+
+.fs-home-card::after {
+  content: "";
+  position: absolute;
+  left: calc(100% - 3px);
+  top: 50%;
+  width: 34px;
+  height: 42px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 60%, 0 100%);
+}
+
+.fs-home-card p { margin-top: 0.875rem; color: var(--home-soft); }
+.fs-home-card p.fs-home-card-subtitle { color: var(--home-ink); font-weight: 650; }
+
+.fs-home-card-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding-block: 0.5rem;
+  color: var(--home-iris);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.fs-home-services { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.fs-home-services li { color: var(--home-soft); font-size: 1rem; }
+.fs-home-services h3 { color: var(--home-ink); }
+
+.fs-home-profile { display: flex; align-items: center; gap: 1.25rem; }
+.fs-home-profile img { flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
+.fs-home-timeline { margin-top: 1.25rem; }
+.fs-home-timeline ol { display: grid; gap: 0.5625rem; }
+.fs-home-timeline li { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); gap: 0.875rem; font-size: 1rem; }
+.fs-home-timeline b { color: var(--home-coral); font-weight: 700; }
+
+@media (max-aspect-ratio: 1/1) {
+  .fs-home-stop { align-items: flex-end; min-height: 165svh; padding-bottom: 30svh; }
+  .fs-home-card { padding: 1.375rem; border-radius: 28px; scroll-margin-top: 26svh; }
+  .fs-home-card-short { scroll-margin-top: 34svh; }
+  .fs-home-anchor { scroll-margin-top: 26svh; }
+  .fs-home-card::after { left: 50%; top: -24px; width: 40px; height: 26px; clip-path: polygon(0 100%, 60% 0, 100% 100%); }
+  .fs-home-services { gap: 0.6875rem; margin-top: 0.875rem; }
+  .fs-home-services li { font-size: 0.9375rem; line-height: 1.4; }
+}
+
+@media (max-width: 480px) {
+  .fs-home-profile img { width: 76px; height: 76px; }
+  .fs-home-timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* ---------- Time of day ---------- */
+.fs-home-sky {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 30px;
+  box-shadow: 0 4px 0 rgb(43 27 61 / 0.2);
+  font-size: min(1rem, 18.4px);
+  transform: translateX(-50%);
+  transition: transform 0.35s, visibility 0.35s;
+}
+
+.fs-home-sky[data-hidden] { transform: translate(-50%, 140%); visibility: hidden; }
+
+.fs-home-sky button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 15px;
+  border-radius: 23px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fs-home-sky button:hover { background: #f1eaf8; }
+.fs-home-sky button[aria-pressed="true"] { background: var(--home-ink); color: #fff; }
+.fs-home-sky-clock { font-variant-numeric: tabular-nums; }
+.fs-home-sky-clock small { font-size: 0.75em; font-weight: 700; }
+.fs-home-sky i { width: 1px; margin: 8px 3px; background: #cfc3dc; }
+
+.fs-home-sky svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 840px) {
+  .fs-home-sky { font-size: min(1rem, 16px); }
+  .fs-home-sky button { padding: 0 11px; }
+  /* Under the time rather than beside it: the bar has no width to spare on a phone. */
+  .fs-home-sky-clock { display: grid; justify-items: center; line-height: 1.1; }
+  .fs-home-sky-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (max-width: 375px) {
+  .fs-home-sky button { min-width: 42px; padding: 0 9px; }
+}
+
+/* ---------- Footer ---------- */
+.fs-home-footer {
+  position: relative;
+  z-index: 2;
+  /* Overlaps the page, so the corners round over it instead of over <body>. */
+  margin-top: -40px;
+  padding-block: 2.75rem;
+  border-radius: 40px 40px 0 0;
+  font-size: 0.9375rem;
+}
+
+
+.fs-home-footer > .fs-home-wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.75rem 3.5rem;
+  align-items: start;
+}
+
+.fs-home-footer address { display: grid; color: var(--home-soft); font-style: normal; }
+.fs-home-footer nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 1.25rem; }
+.fs-home-footer nav a { padding-block: 0.3125rem; text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 820px) {
+  .fs-home-footer > .fs-home-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+
+/*
+ * ---------- Large text and high contrast ----------
+ * Over the street the title and the closing would stop being readable, so they move into a card.
+ */
+html:is([data-fs-contrast="high"], [data-fs-font-scale="lg"], [data-fs-font-scale="xl"]) .fs-home {
+  & :is(.fs-home-hero, .fs-home-plaza) > .fs-home-wrap {
+    width: fit-content;
+    max-width: min(860px, 100% - 32px);
+    margin-left: max(clamp(16px, 4vw, 56px), (100% - 1240px) / 2);
+    padding: clamp(20px, 3vw, 38px);
+    border-radius: 34px;
+    background: #fff;
+  }
+
+  & :is(.fs-home-hero, .fs-home-plaza) :is(h1, h2, p) { color: var(--home-ink); }
+  & :is(.fs-home-hero, .fs-home-plaza) :focus-visible { outline-color: var(--home-iris); }
+}
+
+html[data-fs-contrast="high"] {
+  & .fs-home :is(.fs-home-card, .fs-home-brand, .fs-home-header nav, .fs-home-sky, .fs-home-button),
+  & .fs-home :is(.fs-home-hero, .fs-home-plaza) > .fs-home-wrap {
+    border: 2px solid #000;
+  }
+
+  & .fs-home :is(.fs-home-hero, .fs-home-plaza) .fs-home-button:not(.fs-home-button-light) {
+    background: #000;
+    color: #fff;
+  }
+
+  & :is(.fs-home, .fs-home-footer) :focus-visible { outline-width: 4px; }
+}
+
+/* ---------- Simple view: the same sections, stacked, with no street behind ---------- */
+.fs-home[data-simple] {
+  padding-bottom: 5.5rem;
+
+  & .fs-home-hero { min-height: 0; padding-block: clamp(110px, 15svh, 160px) 2.5rem; }
+  & .fs-home-plaza { min-height: 0; padding-block: 3.75rem 2.5rem; }
+  & .fs-home-stop { min-height: 0; padding-block: 1rem; }
+  & .fs-home-card { width: min(47.5rem, 100%); scroll-margin-top: 0; }
+  & .fs-home-card::after { display: none; }
+}
+
+/* Windows high contrast drops the backgrounds, which is all these shapes are made of. */
+@media (forced-colors: active) {
+  .fs-home :is(.fs-home-card, .fs-home-brand, .fs-home-header nav, .fs-home-sky, .fs-home-button) { border: 1px solid CanvasText; }
+  .fs-home-sky button[aria-pressed="true"] { outline: 3px solid Highlight; }
+}

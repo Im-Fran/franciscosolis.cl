@@ -1,7 +1,7 @@
 {
-  "home": "Sobre Mí",
+  "main_label": "Principal",
+  "services": "Servicios",
   "projects": "Proyectos",
-  "stack": "Stack",
-  "experience": "Experiencia",
-  "contact": "Contacto"
+  "about": "Quién soy",
+  "contact": "Conversemos"
 }

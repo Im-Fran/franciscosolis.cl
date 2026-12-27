@@ -1,0 +1,97 @@
+{
+  "hero": {
+    "title": "Tu software, a la vuelta de la esquina",
+    "lead": "Somos una empresa de tecnología cercana. Hacemos sistemas, apps y sitios web, y siempre estamos a un mensaje de distancia.",
+    "cta_contact": "Cuéntame tu proyecto",
+    "cta_tour": "Dar una vuelta"
+  },
+  "office": {
+    "title": "Nuestra oficina es virtual",
+    "lead": "Trabajamos en línea, así que te atendemos igual de cerca estés donde estés. Esto es lo que hacemos:",
+    "services": {
+      "custom": {
+        "title": "Desarrollo a medida",
+        "body": "Sistemas web e integraciones que calzan con tu forma de trabajar."
+      },
+      "mobile": {
+        "title": "Apps móviles",
+        "body": "Para iPhone y Android, publicadas en las tiendas."
+      },
+      "products": {
+        "title": "Productos propios",
+        "body": "Software para agendar, cotizar, firmar y ordenar solicitudes."
+      },
+      "security": {
+        "title": "Consultoría y seguridad",
+        "body": "Revisamos y protegemos los sistemas que ya tienes."
+      }
+    }
+  },
+  "shops": {
+    "cafe": {
+      "title": "La cafetería",
+      "body": "Un sitio web con animaciones suaves y carga rápida, para que den ganas de ir antes de haber probado el café.",
+      "cta": "Ver el proyecto",
+      "cta_label": "Ver el proyecto {{name}}"
+    },
+    "university": {
+      "title": "La universidad",
+      "body": "La app oficial de la Universidad Tecnológica Metropolitana para sus estudiantes. Trabajamos en ella desde 2023 junto al Club ExDev.",
+      "cta": "Ver el proyecto",
+      "cta_label": "Ver el proyecto {{name}}"
+    },
+    "climate": {
+      "title": "La tienda de aire acondicionado",
+      "body": "Instalan, mantienen y recargan equipos de aire acondicionado. Su sitio explica cada servicio en simple y te ayuda a armar la cotización para enviarla por WhatsApp.",
+      "cta": "Visitar el sitio",
+      "cta_label": "Visitar el sitio de {{name}}"
+    },
+    "quotes": {
+      "title": "La imprenta de cotizaciones",
+      "body": "Un producto nuestro, hoy en desarrollo. Tu negocio arma la cotización con su logo, la envía por correo y sigue su estado hasta que el cliente la acepta.",
+      "cta": "Avísenme cuando esté lista"
+    },
+    "workshop": {
+      "title": "El taller abierto",
+      "subtitle": "SonatypeCentralUpload y franciscosolis.cl",
+      "body": "También hacemos herramientas para otros programadores y dejamos el código a la vista: un plugin de Gradle y la plataforma completa de este sitio.",
+      "cta": "Ver todo en GitHub"
+    }
+  },
+  "about": {
+    "title": "Hola, soy Fran",
+    "lead": "Hago yo mismo cada proyecto y soy quien te contesta. Así llegué hasta esta cuadra:",
+    "present": "Presente",
+    "undated": "Inicios"
+  },
+  "plaza": {
+    "title": "¿Nos tomamos un café?",
+    "lead": "Cada uno con el suyo, a la distancia. Cuéntame qué necesitas: leo cada mensaje y respondo por correo.",
+    "cta_contact": "Escribir a Francisco",
+    "cta_support": "Pedir ayuda con una app"
+  },
+  "sky": {
+    "label": "Hora del día en el barrio",
+    "now": "Ahora",
+    "now_hint": "Hora actual de Santiago (CLT)",
+    "dawn": "Amanecer",
+    "day": "Día",
+    "dusk": "Atardecer",
+    "night": "Noche"
+  },
+  "motion": {
+    "pause": "Pausar el movimiento",
+    "resume": "Reanudar el movimiento"
+  },
+  "scene": {
+    "description": "Maqueta de una calle con la oficina virtual, los locales de cada proyecto, autos y vecinos. Es decorativa: todo su contenido está en el texto de la página.",
+    "signs": {
+      "screen_greeting": "Hola, ¿en qué te ayudamos?",
+      "custom": "A medida",
+      "apps": "Apps",
+      "products": "Productos",
+      "security": "Seguridad",
+      "workshop": "TALLER ABIERTO"
+    }
+  }
+}
