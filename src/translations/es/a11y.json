@@ -36,11 +36,12 @@
     },
     "motion": {
       "label": "Animaciones",
-      "hint": "«Sistema» respeta la configuración de movimiento reducido de tu equipo.",
+      "hint": "Reducidas: la cámara cambia de lugar sin desplazarse, no hay efectos flotantes y la calle va más lento. Detenidas: nada se mueve. «Sistema» respeta la configuración de movimiento reducido de tu equipo.",
       "options": {
         "system": "Sistema",
         "full": "Completas",
-        "reduced": "Reducidas"
+        "reduced": "Reducidas",
+        "stopped": "Detenidas"
       }
     },
     "language": {
@@ -62,6 +63,10 @@
     "readableSpacing": {
       "label": "Espaciado de lectura",
       "hint": "Más interlineado y separación entre letras y palabras."
+    },
+    "simpleView": {
+      "label": "Vista simple",
+      "hint": "Oculta la maqueta 3D y deja solo el contenido. También ahorra batería."
     }
   },
   "palette": {

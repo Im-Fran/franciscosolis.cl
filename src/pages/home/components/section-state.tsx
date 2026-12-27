@@ -1,5 +1,6 @@
 import {useTranslation} from "react-i18next";
 import {WarningCircleIcon} from "@phosphor-icons/react";
+import {StableLabel} from "@/components/ui/stable-label.tsx";
 import {cn} from "@/lib/utils.ts";
 
 /**
@@ -49,13 +50,11 @@ export type SectionErrorProps = {
 };
 
 export const SectionError = ({error, onRetry}: SectionErrorProps) => {
-  const {t} = useTranslation();
-
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-[var(--radius-md)] border border-neutral-800 bg-surface p-6 text-sm text-neutral-400">
       <WarningCircleIcon size={20} className="text-accent-300" />
       <p className="flex-1 min-w-[220px]">
-        {error === "network" ? t("common:content_unreachable") : t("common:content_failed")}
+        <StableLabel k={error === "network" ? "common:content_unreachable" : "common:content_failed"}/>
       </p>
       {onRetry && (
         <button
@@ -63,7 +62,7 @@ export const SectionError = ({error, onRetry}: SectionErrorProps) => {
           onClick={onRetry}
           className="text-accent-300 underline underline-offset-4"
         >
-          {t("common:retry")}
+          <StableLabel k="common:retry"/>
         </button>
       )}
     </div>

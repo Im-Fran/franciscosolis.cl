@@ -1,0 +1,97 @@
+{
+  "hero": {
+    "title": "Your software, just around the corner",
+    "lead": "We're a friendly technology company. We build systems, apps and websites, and we're always just a message away.",
+    "cta_contact": "Tell me about your project",
+    "cta_tour": "Take a stroll"
+  },
+  "office": {
+    "title": "Our office is virtual",
+    "lead": "We work online, so you get the same close attention wherever you are. Here's what we do:",
+    "services": {
+      "custom": {
+        "title": "Custom development",
+        "body": "Web systems and integrations that fit the way you work."
+      },
+      "mobile": {
+        "title": "Mobile apps",
+        "body": "For iPhone and Android, published in the app stores."
+      },
+      "products": {
+        "title": "Our own products",
+        "body": "Software for booking, quoting, signing and organizing requests."
+      },
+      "security": {
+        "title": "Consulting and security",
+        "body": "We review and protect the systems you already have."
+      }
+    }
+  },
+  "shops": {
+    "cafe": {
+      "title": "The coffee shop",
+      "body": "A fast website with gentle animations that makes you want to visit before you've even tasted the coffee.",
+      "cta": "View the project",
+      "cta_label": "View the project {{name}}"
+    },
+    "university": {
+      "title": "The university",
+      "body": "The official student app of Universidad Tecnológica Metropolitana. We've worked on it since 2023 with Club ExDev.",
+      "cta": "View the project",
+      "cta_label": "View the project {{name}}"
+    },
+    "climate": {
+      "title": "The air conditioning shop",
+      "body": "They install, service and recharge air conditioners. Their site explains each service in plain words and helps you put together a quote request to send on WhatsApp.",
+      "cta": "Visit the site",
+      "cta_label": "Visit the site of {{name}}"
+    },
+    "quotes": {
+      "title": "The quote print shop",
+      "body": "One of our own products, currently in development. Your business creates a quote with its logo, emails it and tracks it until the customer accepts.",
+      "cta": "Let me know when it's ready"
+    },
+    "workshop": {
+      "title": "The open workshop",
+      "subtitle": "SonatypeCentralUpload and franciscosolis.cl",
+      "body": "We also make tools for other developers and keep the code in the open: a Gradle plugin and the whole platform behind this site.",
+      "cta": "See everything on GitHub"
+    }
+  },
+  "about": {
+    "title": "Hi, I'm Fran",
+    "lead": "I build every project myself and I'm the one who answers you. This is how I got to this block:",
+    "present": "Present",
+    "undated": "Beginnings"
+  },
+  "plaza": {
+    "title": "Shall we grab a coffee?",
+    "lead": "You with yours, me with mine, wherever we are. Tell me what you need: I read every message and reply by email.",
+    "cta_contact": "Write to Francisco",
+    "cta_support": "Get help with an app"
+  },
+  "sky": {
+    "label": "Time of day in the neighborhood",
+    "now": "Now",
+    "now_hint": "Current time in Santiago (CLT)",
+    "dawn": "Sunrise",
+    "day": "Day",
+    "dusk": "Sunset",
+    "night": "Night"
+  },
+  "motion": {
+    "pause": "Pause motion",
+    "resume": "Resume motion"
+  },
+  "scene": {
+    "description": "Miniature street with the virtual office, a shop for each project, cars and neighbors. It is decorative: everything it shows is also in the text of the page.",
+    "signs": {
+      "screen_greeting": "Hi, how can we help?",
+      "custom": "Custom",
+      "apps": "Apps",
+      "products": "Products",
+      "security": "Security",
+      "workshop": "OPEN WORKSHOP"
+    }
+  }
+}

@@ -7,6 +7,7 @@ import {
   Monitor,
   Moon,
   Palette,
+  Rows,
   Sun,
   TextAa,
   TextAlignJustify,
@@ -23,7 +24,7 @@ import {FONT_SCALES, LANGUAGES, MOTIONS, THEMES, type A11yPreferences} from "@/l
  */
 
 export type ChoiceKey = "theme" | "fontScale" | "motion" | "language";
-export type ToggleKey = "highContrast" | "underlineLinks" | "readableSpacing";
+export type ToggleKey = "highContrast" | "underlineLinks" | "readableSpacing" | "simpleView";
 
 export type ChoiceSetting<K extends ChoiceKey = ChoiceKey> = {
   kind: "choice";
@@ -51,11 +52,12 @@ export type A11ySetting =
 export const A11Y_SETTINGS: readonly A11ySetting[] = [
   {kind: "choice", key: "theme", icon: Palette, keywords: "tema theme color colour dark light claro oscuro daltonismo colorblind contraste", options: THEMES},
   {kind: "choice", key: "fontScale", icon: TextAa, keywords: "texto text size tamano tamaño font letra zoom fuente", options: FONT_SCALES},
-  {kind: "choice", key: "motion", icon: FilmSlate, keywords: "animacion animación animation movimiento motion reducir reduce", options: MOTIONS},
+  {kind: "choice", key: "motion", icon: FilmSlate, keywords: "animacion animación animation movimiento motion reducir reduce detener pausar stop pause", options: MOTIONS},
   {kind: "choice", key: "language", icon: Translate, keywords: "idioma language lenguaje espanol español ingles inglés spanish english", options: LANGUAGES},
   {kind: "toggle", key: "highContrast", icon: CircleHalfTilt, keywords: "contraste contrast alto high legibilidad"},
   {kind: "toggle", key: "underlineLinks", icon: LinkSimple, keywords: "enlaces links subrayar underline subrayado"},
   {kind: "toggle", key: "readableSpacing", icon: TextAlignJustify, keywords: "espaciado spacing interlineado dislexia dyslexia lectura reading"},
+  {kind: "toggle", key: "simpleView", icon: Rows, keywords: "vista simple view 3d maqueta street barrio neighborhood bateria battery"},
 ] as const;
 
 /** Icons for the individual theme options, the one choice where the option itself reads as a picture. */

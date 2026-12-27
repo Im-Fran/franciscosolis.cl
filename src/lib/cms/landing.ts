@@ -1,41 +1,37 @@
-import type {CmsEntry} from "@/lib/cms/content.ts";
+import {text, type CmsEntry} from "@/lib/cms/content.ts";
 
 /**
  * What the landing page knows about the shape of the CMS's content, in one place.
  *
  * The CMS deliberately publishes no schema for a collection's `data` blob or for what a tag means,
- * so this file is the site's half of that contract: the toolbox categories it can render an icon
- * and a label for, and the collections its timeline is built from. Everything here is a *filter*,
- * never a source — an entry carrying a category this file does not know about is skipped, not
- * guessed at, so the CMS can grow a new one without this page rendering a blank card for it.
+ * so this file is the site's half of that contract: the projects that have a shop on the street, and
+ * the collections its timeline is built from.
  */
+
+/** The company's GitHub profile, where the workshop's projects live. */
+export const GITHUB_URL = "https://github.com/Im-Fran";
 
 /**
- * The toolbox categories the Stack section renders, in the order it renders them.
+ * The street's shops and the project each one stands for.
  *
- * Skills carry theirs in `data.category`; a project carries the same keys among its `tags`, mixed
- * in with the tags describing what kind of project it is (`landing`, `webapp`, `api`). Reading the
- * intersection is what links a stack card to the projects built with it.
+ * Every shop is a building modelled by hand (src/pages/home/scene/shops), so a new project in the
+ * CMS cannot open one by itself. What the CMS does decide is the project's name and link, matched by
+ * slug; the ones here keep the street standing when it has no such entry or does not answer.
  */
-export const TOOLBOX_CATEGORIES = [
-  "frontend",
-  "backend",
-  "mobile",
-  "apis",
-  "sysadmin",
-  "cloud",
-  "security",
-  "ai",
-] as const;
+export const SHOP_PROJECTS = {
+  cafe: {slug: "taschino", name: "TASCHINO", url: "https://github.com/Im-Fran/taschino.cl"},
+  university: {slug: "mi-utem", name: "Mi UTEM", url: "https://github.com/exdevutem/miutem"},
+  climate: {slug: "clima-space", name: "Clima Space", url: "https://climaspace-cl.franciscosolis.workers.dev/"},
+  quotes: {slug: "cotizacion-digital", name: "CotizacionDigital.cl", url: null},
+} as const;
 
-export type ToolboxCategory = (typeof TOOLBOX_CATEGORIES)[number];
+export type ShopKey = keyof typeof SHOP_PROJECTS;
 
-export const isToolboxCategory = (value: string): value is ToolboxCategory =>
-  (TOOLBOX_CATEGORIES as readonly string[]).includes(value);
-
-/** The toolbox categories a project is tagged with, in the order the Stack section shows them. */
-export const toolboxOf = (entry: CmsEntry): ToolboxCategory[] =>
-  TOOLBOX_CATEGORIES.filter((category) => entry.tags?.includes(category));
+export const shopProject = (shop: ShopKey, projects: readonly CmsEntry[] | null): {name: string; url: string | null} => {
+  const {slug, name, url} = SHOP_PROJECTS[shop];
+  const entry = projects?.find((project) => project.slug === slug);
+  return {name: text(entry?.title) ?? name, url: text(entry?.url) ?? url};
+};
 
 /**
  * The collections the timeline merges, and whether an entry of each can still be running.

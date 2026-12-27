@@ -1,9 +1,42 @@
 import {useTranslation} from "react-i18next";
-import {Link} from "react-router-dom";
+import {Link, useLocation} from "react-router-dom";
 import {MapPin} from "@phosphor-icons/react";
 import {BrandLockup} from "@/components/brand";
 import {AccessibilityLauncher} from "@/components/a11y";
-import {ADDRESS_LINE, BUSINESS_ACTIVITY, CONTACT_ROUTE, LEGAL_NAME, RUT} from "@/lib/company.ts";
+import {GITHUB_URL} from "@/lib/cms/landing.ts";
+import {ADDRESS_LINE, BUSINESS_ACTIVITY, CONTACT_ROUTE, LEGAL_NAME, RUT, SOCIALS, SUPPORT_ROUTE} from "@/lib/company.ts";
+
+const PROFILES = [
+  {label: "GitHub", href: GITHUB_URL},
+  {label: "LinkedIn", href: SOCIALS[0]},
+  {label: "Instagram", href: "https://instagram.com/fran.dev_"},
+];
+
+/** The foot of the home page: the same identity, on the white sheet that slides over the street. */
+const HomeFooter = () => {
+  const {t} = useTranslation();
+
+  return (
+    <footer className="fs-home-footer fs-light-surface">
+      <div className="fs-home-wrap">
+        <BrandLockup size={32} tone="auto"/>
+        <address>
+          <span>{LEGAL_NAME}</span>
+          {RUT && <span>{t("common:company_rut", {rut: RUT})}</span>}
+          <span>{t("common:footer_address", {address: ADDRESS_LINE})}</span>
+        </address>
+        <nav aria-label={t("common:footer_label")}>
+          {PROFILES.map(({label, href}) => (
+            <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>
+          ))}
+          <Link to={SUPPORT_ROUTE}>{t("common:support_link")}</Link>
+          <Link to="/legal">{t("common:legal_link")}</Link>
+          <Link to="/brand">{t("common:brand_link")}</Link>
+        </nav>
+      </div>
+    </footer>
+  );
+};
 
 /**
  * The foot of every page, and the one place on the site that identifies who operates it.
@@ -15,7 +48,7 @@ import {ADDRESS_LINE, BUSINESS_ACTIVITY, CONTACT_ROUTE, LEGAL_NAME, RUT} from "@
  * inscribed in the register, identical in both languages. Only the labels around it are
  * translated.
  */
-const Footer = () => {
+const BarFooter = () => {
   const {t} = useTranslation();
 
   return (
@@ -63,5 +96,7 @@ const Footer = () => {
     </footer>
   );
 };
+
+const Footer = () => (useLocation().pathname === "/" ? <HomeFooter/> : <BarFooter/>);
 
 export default Footer;

@@ -19,7 +19,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Sora:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gabarito:wght@400..900&family=Inter:wght@400;500;700&family=Sora:wght@600&display=swap" rel="stylesheet">
     <title>Francisco Solís - Full Stack & Mobile Developer</title>
 
     <!-- HTML Meta Tags -->
@@ -103,7 +103,6 @@
       the crawler-facing tags above have to be absolute either way.
     -->
     <link rel="preconnect" href="https://cdn.franciscosolis.cl">
-    <link rel="preload" as="image" href="https://cdn.franciscosolis.cl/profile-picture.webp">
 
     <!--
       Applies the stored accessibility preferences before the first paint, so a visitor who chose
@@ -131,7 +130,7 @@
         };
 
         var theme = pick(stored.theme, ['light', 'dark', 'system', 'daltonism'], 'system');
-        var motion = pick(stored.motion, ['system', 'full', 'reduced'], 'system');
+        var motion = pick(stored.motion, ['system', 'full', 'reduced', 'stopped'], 'system');
         var scale = pick(stored.fontScale, ['sm', 'md', 'lg', 'xl'], 'md');
 
         root.dataset.fsTheme = theme === 'system'
@@ -139,7 +138,7 @@
           : theme;
         root.dataset.fsMotion = motion === 'system'
           ? (media('(prefers-reduced-motion: reduce)') ? 'reduced' : 'full')
-          : motion;
+          : (motion === 'stopped' ? 'reduced' : motion);
         root.dataset.fsFontScale = scale;
         root.dataset.fsContrast = stored.highContrast === true ? 'high' : 'normal';
         root.dataset.fsLinks = stored.underlineLinks === true ? 'underlined' : 'default';

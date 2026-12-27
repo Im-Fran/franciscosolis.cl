@@ -13,14 +13,17 @@ export const LOCALE_STORAGE_KEY = "locale";
 
 export const THEMES = ["light", "dark", "system", "daltonism"] as const;
 export const FONT_SCALES = ["sm", "md", "lg", "xl"] as const;
-export const MOTIONS = ["system", "full", "reduced"] as const;
+export const MOTIONS = ["system", "full", "reduced", "stopped"] as const;
 export const LANGUAGES = ["es", "en"] as const;
 
 export type Theme = (typeof THEMES)[number];
 export type ResolvedTheme = Exclude<Theme, "system">;
 export type FontScale = (typeof FONT_SCALES)[number];
 export type Motion = (typeof MOTIONS)[number];
-export type ResolvedMotion = Exclude<Motion, "system">;
+/** What the interface animates by. It has nothing between reduced and still, so `stopped` is `reduced`. */
+export type ResolvedMotion = Exclude<Motion, "system" | "stopped">;
+/** What the home page's 3D street animates by, where standing still is a state of its own. */
+export type SceneMotion = Exclude<Motion, "system">;
 export type Language = (typeof LANGUAGES)[number];
 
 export type A11yPreferences = {
@@ -35,6 +38,8 @@ export type A11yPreferences = {
   underlineLinks: boolean;
   /** Line height, letter and word spacing at the WCAG 1.4.12 minimums. */
   readableSpacing: boolean;
+  /** Leaves out the home page's 3D street and stacks its content instead. */
+  simpleView: boolean;
 };
 
 /** Root font size multipliers. `md` is the design's 16px baseline. */
@@ -53,6 +58,7 @@ export const DEFAULT_PREFERENCES: A11yPreferences = {
   highContrast: false,
   underlineLinks: false,
   readableSpacing: false,
+  simpleView: false,
 };
 
 export type SystemPreferences = {
@@ -68,8 +74,12 @@ export const DEFAULT_SYSTEM: SystemPreferences = {
 export const resolveTheme = (theme: Theme, system: SystemPreferences): ResolvedTheme =>
   theme === "system" ? (system.prefersDark ? "dark" : "light") : theme;
 
+/** A device asking for less motion gets a street that stands still: it is decorative, and it is large. */
+export const resolveSceneMotion = (motion: Motion, system: SystemPreferences): SceneMotion =>
+  motion === "system" ? (system.prefersReducedMotion ? "stopped" : "full") : motion;
+
 export const resolveMotion = (motion: Motion, system: SystemPreferences): ResolvedMotion =>
-  motion === "system" ? (system.prefersReducedMotion ? "reduced" : "full") : motion;
+  resolveSceneMotion(motion, system) === "full" ? "full" : "reduced";
 
 const isOneOf = <T extends string>(options: readonly T[], value: unknown): value is T =>
   typeof value === "string" && (options as readonly string[]).includes(value);
@@ -87,6 +97,7 @@ export const parsePreferences = (raw: unknown): A11yPreferences => {
     highContrast: value.highContrast === true,
     underlineLinks: value.underlineLinks === true,
     readableSpacing: value.readableSpacing === true,
+    simpleView: value.simpleView === true,
   };
 };
 
@@ -140,6 +151,7 @@ export const readSystemPreferences = (): SystemPreferences => {
 /**
  * Writes the resolved preferences onto <html>. Every knob is a data attribute so the styling lives
  * in CSS (see src/lib/main.css) and nothing has to re-render for a preference to take effect.
+ * `simpleView` is the exception: it decides what the home page mounts, so React reads it.
  */
 export const applyPreferences = (
   preferences: A11yPreferences,

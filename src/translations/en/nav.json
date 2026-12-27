@@ -1,7 +1,7 @@
 {
-  "home": "About Me",
+  "main_label": "Main",
+  "services": "Services",
   "projects": "Projects",
-  "stack": "Stack",
-  "experience": "Experience",
-  "contact": "Contact"
+  "about": "About me",
+  "contact": "Let's talk"
 }

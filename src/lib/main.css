@@ -40,6 +40,9 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   /* Wordmark only — see docs/BRAND.md. Not a UI font. */
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  /* The home page's own pair: Gabarito for its headings, Figtree for its text. */
+  --font-home-display: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+  --font-home: "Figtree", ui-sans-serif, system-ui, sans-serif;
 
   /*
    * FranciscoSolis brand tokens — fixed values, never themed. See docs/BRAND.md.
@@ -99,8 +102,13 @@ html {
  * so flipping the ramp keeps both readings correct. The one deliberate discontinuity is between
  * 600 and 700 — everything at 600 and below is text (and stays ≥ 4.5:1 on the page background),
  * everything at 700 and above is a surface or a hairline.
+ *
+ * `.fs-light-surface` is the same palette for something that stays white whatever the theme is, like
+ * the cards over the home page's street. It has to set its own `color`: the inherited one was
+ * already resolved on <body>.
  */
-html[data-fs-theme="light"] {
+html[data-fs-theme="light"],
+.fs-light-surface {
   color-scheme: light;
 
   --color-bg: #fafafa;
@@ -201,7 +209,8 @@ html[data-fs-contrast="high"] {
   --color-accent-300: #e2d6f1;
 }
 
-html[data-fs-contrast="high"][data-fs-theme="light"] {
+html[data-fs-contrast="high"][data-fs-theme="light"],
+html[data-fs-contrast="high"] .fs-light-surface {
   --color-text: #000000;
   --color-neutral-200: #17151b;
   --color-neutral-300: #26232c;
@@ -212,6 +221,11 @@ html[data-fs-contrast="high"][data-fs-theme="light"] {
   --color-neutral-800: #a9a2b8;
   --color-accent: #5c4179;
   --color-accent-300: #422f57;
+}
+
+.fs-light-surface {
+  background-color: var(--color-surface);
+  color: var(--color-text);
 }
 
 html[data-fs-contrast="high"][data-fs-theme="daltonism"] {
@@ -226,9 +240,8 @@ html[data-fs-contrast="high"] *:focus-visible {
 }
 
 /*
- * Reduced motion. GSAP writes inline styles rather than CSS, so the timelines that matter also
- * branch on the resolved preference in JS (see useScrollReveal and the hero); this covers
- * everything driven by plain CSS.
+ * Reduced motion, for everything driven by plain CSS. The home page's street is the one animation
+ * that is not: it branches on `sceneMotion` in JS.
  */
 html[data-fs-motion="reduced"] {
   scroll-behavior: auto;
@@ -306,9 +319,20 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
-@keyframes fs-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+/* The room of a text in both languages at once. See src/components/ui/stable-label.tsx. */
+.fs-stable {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.fs-stable > span,
+.fs-stable::after {
+  grid-area: 1 / 1;
+}
+
+.fs-stable::after {
+  content: attr(data-other);
+  visibility: hidden;
 }
 
 .fs-hoverable:hover {

@@ -1,10 +1,12 @@
-import {useState, type MouseEvent} from "react";
+import {useState, type MouseEvent, type ReactNode} from "react";
 import {useTranslation} from "react-i18next";
 import {Link, useLocation, useNavigate} from "react-router-dom";
-import {SignIn, UserCircle} from "@phosphor-icons/react";
+import {PersonSimpleCircle, SignIn, UserCircle} from "@phosphor-icons/react";
 import {Button} from "@/components/ui/button/button.tsx";
+import {StableLabel} from "@/components/ui/stable-label.tsx";
 import {Spinner} from "@/components/ui/spinner.tsx";
-import {BrandLockup} from "@/components/brand";
+import {useAccessibilityUi} from "@/components/a11y";
+import {BrandLockup, BrandMark} from "@/components/brand";
 import {NotificationBell} from "@/components/notifications/notification-bell.tsx";
 import {UserMenu} from "@/components/notifications/user-menu.tsx";
 import {useLanguageToggle} from "@/hooks/useLanguageToggle.ts";
@@ -12,12 +14,12 @@ import {useAuth} from "@/lib/auth/auth-context.ts";
 import {AUTH_ROUTE} from "@/lib/auth/config.ts";
 
 const links: Array<{ href: string; labelKey: string }> = [
-  {href: "#home", labelKey: "nav:home"},
-  {href: "#stack", labelKey: "nav:stack"},
+  {href: "#services", labelKey: "nav:services"},
   {href: "#projects", labelKey: "nav:projects"},
-  {href: "#experience", labelKey: "nav:experience"},
-  {href: "#contact", labelKey: "nav:contact"},
+  {href: "#experience", labelKey: "nav:about"},
 ];
+
+const CONTACT_LINK = {href: "#contact", labelKey: "nav:contact"};
 
 /**
  * The account corner of the header.
@@ -29,7 +31,6 @@ const links: Array<{ href: string; labelKey: string }> = [
  * shape instead of flashing the sign-in button at somebody who is signed in.
  */
 const AccountCorner = () => {
-  const {t} = useTranslation("notifications");
   const {status, me, client} = useAuth();
   const navigate = useNavigate();
   const [starting, setStarting] = useState(false);
@@ -54,7 +55,7 @@ const AccountCorner = () => {
         }}
       >
         {starting ? <Spinner size={14}/> : <SignIn size={16}/>}
-        {t("menu.sign_in")}
+        <StableLabel k="notifications:menu.sign_in" className="fs-account-label max-[480px]:sr-only"/>
       </Button>
     );
   }
@@ -100,7 +101,9 @@ const settleOn = (target: HTMLElement, attempts = 3) => {
     if (done) return;
     done = true;
     window.removeEventListener("scrollend", check);
-    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const offset =
+      (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) +
+      (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     if (Math.abs(target.getBoundingClientRect().top - offset) > 4 && !atBottom) {
       target.scrollIntoView();
@@ -112,49 +115,89 @@ const settleOn = (target: HTMLElement, attempts = 3) => {
   window.setTimeout(check, 1200);
 };
 
-/**
- * The site header: the brand, the home page's sections, the language toggle and the account corner.
- *
- * On the home page the links scroll to their section. On any other page (`/contact`, `/support`)
- * they go to that section of the home page instead, so the header reads the same everywhere.
- */
-export const SiteHeader = () => {
+type SectionLinkProps = {href: string; className?: string; "aria-label"?: string; children: ReactNode};
+
+/** A link to a section of the home page: a scroll when already there, a navigation from anywhere else. */
+export const SectionLink = ({href, children, ...props}: SectionLinkProps) => {
+  const onHome = useLocation().pathname === "/";
+
+  return onHome ? (
+    <a href={href} onClick={(event) => goToSection(event, href)} {...props}>{children}</a>
+  ) : (
+    <Link to={{pathname: "/", hash: href}} {...props}>{children}</Link>
+  );
+};
+
+/** The header over the home page's street: white pills, since there is no bar for it to sit on. */
+const HomeHeader = () => {
   const {t} = useTranslation();
   const {language, toggleLanguage} = useLanguageToggle();
-  const onHome = useLocation().pathname === "/";
+  const {openPanel} = useAccessibilityUi();
+  const {status} = useAuth();
+
+  return (
+    <header className="fs-home-header" data-signed-in={status === "authenticated" || undefined}>
+      <div className="fs-home-wrap">
+        <SectionLink href="#home" aria-label="FranciscoSolis" className="fs-home-brand fs-light-surface">
+          <BrandLockup size={32} tone="auto" className="fs-brand-wide"/>
+          <BrandLockup size={26} tone="auto" className="fs-brand-narrow"/>
+          <BrandMark size={32} className="fs-brand-mark"/>
+        </SectionLink>
+        <nav aria-label={t("nav:main_label")} className="fs-light-surface">
+          {links.map(({href, labelKey}) => (
+            <SectionLink key={href} href={href} className="fs-home-nav-link"><StableLabel k={labelKey}/></SectionLink>
+          ))}
+          <button
+            type="button"
+            className="fs-home-icon-button"
+            onClick={toggleLanguage}
+            aria-label={t("common:toggle_lang", {lang: language === "es" ? "EN" : "ES"})}
+          >
+            {language === "es" ? "EN" : "ES"}
+          </button>
+          <button
+            type="button"
+            className="fs-home-icon-button"
+            onClick={openPanel}
+            aria-haspopup="dialog"
+            aria-label={t("a11y:open")}
+            title={t("a11y:open")}
+          >
+            <PersonSimpleCircle size={25}/>
+          </button>
+          <AccountCorner/>
+          <SectionLink href={CONTACT_LINK.href} className="fs-home-button fs-home-cta"><StableLabel k={CONTACT_LINK.labelKey}/></SectionLink>
+        </nav>
+      </div>
+    </header>
+  );
+};
+
+/** The header of the other pages that show it (`/contact`, `/support`): a bar on the theme's own surface. */
+const BarHeader = () => {
+  const {t} = useTranslation();
+  const {language, toggleLanguage} = useLanguageToggle();
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-neutral-800 bg-bg/78 backdrop-blur-[14px]">
-      <nav className="container mx-auto flex items-center justify-between gap-3 px-4 py-4">
+      <nav aria-label={t("nav:main_label")} className="container mx-auto flex items-center justify-between gap-3 px-4 py-4">
         {/* The header's own px-4/py-4 already exceeds the brand's clear space at this mark size. */}
-        {onHome ? (
-          <a href="#home" onClick={(event) => goToSection(event, "#home")} className="inline-flex shrink-0 items-center">
-            <BrandLockup size={26} tone="auto"/>
-          </a>
-        ) : (
-          <Link to="/" className="inline-flex shrink-0 items-center">
-            <BrandLockup size={26} tone="auto"/>
-          </Link>
-        )}
+        <Link to="/" className="inline-flex shrink-0 items-center">
+          <BrandLockup size={26} tone="auto"/>
+        </Link>
         <div className="flex items-center gap-2 sm:gap-6">
-          {/* From `lg` rather than `sm`: with the account corner beside them, five links no longer
-              fit on one line at tablet widths, and the sections are one scroll away regardless. */}
-          {links.map((link) => {
-            const className = "hidden text-sm text-neutral-300 hover:text-text transition-colors lg:inline";
-            return onHome ? (
-              <a key={link.href} href={link.href} onClick={(event) => goToSection(event, link.href)} className={className}>
-                {t(link.labelKey)}
-              </a>
-            ) : (
-              <Link key={link.href} to={{pathname: "/", hash: link.href}} className={className}>
-                {t(link.labelKey)}
-              </Link>
-            );
-          })}
+          {/* From `lg` rather than `sm`: with the account corner beside them, the links no longer fit
+              on one line at tablet widths, and the sections are one scroll away regardless. */}
+          {[...links, CONTACT_LINK].map(({href, labelKey}) => (
+            <SectionLink key={href} href={href} className="hidden text-sm text-neutral-300 hover:text-text transition-colors lg:inline">
+              <StableLabel k={labelKey}/>
+            </SectionLink>
+          ))}
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
               size="sm"
+              className="w-14 px-0"
               onClick={toggleLanguage}
               aria-label={t("common:toggle_lang", {lang: language === "es" ? "EN" : "ES"})}
             >
@@ -167,3 +210,10 @@ export const SiteHeader = () => {
     </header>
   );
 };
+
+/**
+ * The site header: the brand, the home page's sections, the language toggle and the account corner.
+ *
+ * The links read the same everywhere; only the surface they sit on changes.
+ */
+export const SiteHeader = () => (useLocation().pathname === "/" ? <HomeHeader/> : <BarHeader/>);

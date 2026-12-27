@@ -25,7 +25,10 @@ i18next
     /* The visitor's stored choice, or their browser's language the first time around. */
     lng: readPreferences().language,
     fallbackLng: 'en',
-    ns: ['common', 'personal_info', 'projects', 'experience', 'hero', 'nav', 'stack', 'contact', 'legal', 'brand', 'not_found', 'auth', 'admin', 'cms', 'prose', 'a11y', 'notifications'],
+    /* Both, whichever is on screen: switching is instant, and `StableLabel` measures the other one. */
+    preload: ['en', 'es'],
+    react: {bindI18nStore: 'added'},
+    ns: ['common', 'personal_info', 'home', 'nav', 'contact', 'legal', 'brand', 'not_found', 'auth', 'admin', 'cms', 'prose', 'a11y', 'notifications'],
     /*
      * React escapes every string it renders as a text node, so i18next escaping the value first
      * only double-encodes it: a title with an apostrophe reaches the screen as `O&#39;Brien`, and a
@@ -41,8 +44,6 @@ i18next
       ]
     }
   })
-
-i18next.loadLanguages(['en', 'es'])
 
 /*
  * The service worker is what receives a push and turns it into a notification (see public/sw.js
