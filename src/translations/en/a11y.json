@@ -36,11 +36,12 @@
     },
     "motion": {
       "label": "Animations",
-      "hint": "“System” follows your device's reduced-motion setting.",
+      "hint": "Reduced: the camera changes place without gliding, there are no floating effects and the street runs slower. Stopped: nothing moves. “System” follows your device's reduced-motion setting.",
       "options": {
         "system": "System",
         "full": "Full",
-        "reduced": "Reduced"
+        "reduced": "Reduced",
+        "stopped": "Stopped"
       }
     },
     "language": {
@@ -62,6 +63,10 @@
     "readableSpacing": {
       "label": "Reading spacing",
       "hint": "More line height and more room between letters and words."
+    },
+    "simpleView": {
+      "label": "Simple view",
+      "hint": "Hides the 3D street and keeps only the content. It also saves battery."
     }
   },
   "palette": {

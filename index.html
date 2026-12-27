@@ -131,7 +131,7 @@
         };
 
         var theme = pick(stored.theme, ['light', 'dark', 'system', 'daltonism'], 'system');
-        var motion = pick(stored.motion, ['system', 'full', 'reduced'], 'system');
+        var motion = pick(stored.motion, ['system', 'full', 'reduced', 'stopped'], 'system');
         var scale = pick(stored.fontScale, ['sm', 'md', 'lg', 'xl'], 'md');
 
         root.dataset.fsTheme = theme === 'system'
@@ -139,7 +139,7 @@
           : theme;
         root.dataset.fsMotion = motion === 'system'
           ? (media('(prefers-reduced-motion: reduce)') ? 'reduced' : 'full')
-          : motion;
+          : (motion === 'stopped' ? 'reduced' : motion);
         root.dataset.fsFontScale = scale;
         root.dataset.fsContrast = stored.highContrast === true ? 'high' : 'normal';
         root.dataset.fsLinks = stored.underlineLinks === true ? 'underlined' : 'default';
