@@ -18,7 +18,7 @@
  *   node scripts/cdn-sync.mjs            upload (needs CLOUDFLARE_API_TOKEN or `wrangler login`)
  *   node scripts/cdn-sync.mjs --dry-run  print what would be uploaded, touch nothing
  *
- * CI runs it from .github/workflows/cdn.yml on every push to `dev` that changes cdn/.
+ * CI runs it on every production deploy (.github/workflows/deploy.yml), and by hand from cdn.yml.
  */
 import {spawn} from "node:child_process";
 import {mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from "node:fs";

@@ -52,8 +52,8 @@ PNGs/WEBPs have it baked in.
 Everything under `cdn/` is served from **cdn.franciscosolis.cl** — the `franciscosolis` R2 bucket —
 at the same path it has under `cdn/`: `cdn/brand/png/fs-mark.png` is
 <https://cdn.franciscosolis.cl/brand/png/fs-mark.png>. The site builds those URLs with `cdn()` from
-`src/lib/cdn.ts`, and `.github/workflows/cdn.yml` uploads the directory (through
-`scripts/cdn-sync.mjs`, also `pnpm run cdn:sync`) on every push to `dev` that changes it.
+`src/lib/cdn.ts`, and every production deploy uploads the directory (through
+`scripts/cdn-sync.mjs`, also `pnpm run cdn:sync`). The **CDN** workflow uploads it by hand.
 
 The root icons — `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` and the manifest's
 `icon-*.png` — stay in `public/` and are served by the site itself, because browsers and operating

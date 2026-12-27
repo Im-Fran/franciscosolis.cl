@@ -2,7 +2,7 @@
  * Where the site's static assets live: the `franciscosolis` R2 bucket, served at
  * cdn.franciscosolis.cl.
  *
- * Everything under `cdn/` in this repository is uploaded there by `.github/workflows/cdn.yml`, at
+ * Everything under `cdn/` in this repository is uploaded there on every production deploy, at
  * the same path it has under `cdn/` — so `cdn/brand/png/fs-mark.png` is
  * `https://cdn.franciscosolis.cl/brand/png/fs-mark.png`. The root icons (favicons, the manifest's
  * icons, the apple-touch-icon) stay in `public/`, because browsers and operating systems ask the
