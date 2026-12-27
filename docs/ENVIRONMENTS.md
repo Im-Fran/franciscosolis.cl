@@ -58,6 +58,28 @@ fails.
 
 Nothing deploys on a push. `.github/workflows/deploy.yml` runs when a tag is pushed, and the tag picks
 the stack: `v1.4.0` deploys **production**, `v1.4.0.dev` (a tag ending in `.dev`) deploys **development**.
+Any other tag shape fails without deploying.
 The tagged commit must already be on `dev`. Tags are immutable (the `Release Tags` ruleset), so a failed
 deploy is re-run from the Actions tab on that tag, or replaced by a new one. This replaces Cloudflare's
 Git integration for production: disable it in the dashboard, or each push to its branch deploys twice.
+
+Each run writes `/version.txt` (tag and commit) into the build and fails unless the site serves it
+after deploying.
+
+The CDN bucket is shared by both sites, so `cdn/` is uploaded by production deploys only. If the
+development site needs a new asset before that, run the **CDN** workflow by hand.
+
+## Rolling back
+
+Run the **Deploy** workflow from the Actions tab ("Run workflow") on the previous tag. It runs the
+workflow file of that tag, and a production run re-uploads that tag's `cdn/` if the tag has the CDN
+step. Uploads never delete, so assets added later stay in the bucket.
+
+When a rebuild is too slow, `pnpm exec wrangler rollback` (add `--env dev` for development) puts the
+previous Worker version back. It does not touch the CDN.
+
+## Secrets
+
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` belong in the GitHub environments `production`
+and `development`, not in repository secrets, which any workflow on any branch can read. Restrict
+`production` to tags `v*` and the branch `dev` (manual CDN runs), and `development` to tags `v*.dev`.

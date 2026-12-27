@@ -6,8 +6,8 @@ name: Deploy
 #   v1.4.0.dev  → development  (`franciscosolis-dev`, on dev.franciscosolis.cl, built against
 #                               api-dev.franciscosolis.cl)
 #
-# A tag ending in `.dev` is the development site; anything else is production. The tagged commit
-# must already be on `dev`. Tags are immutable (a repository ruleset), so a failed run is re-run
+# Only those two exact shapes deploy; any other tag fails. The tagged commit must already be on
+# `dev`. A production deploy also uploads `cdn/`. Tags are immutable (a repository ruleset), so a failed run is re-run
 # from the Actions tab — "Run workflow" on the tag — or replaced by a new tag.
 #
 # This replaces Cloudflare's Git integration for production: disable it in the dashboard, or every
@@ -38,6 +38,8 @@ jobs:
     name: deploy ${{ endsWith(github.ref_name, '.dev') && 'development' || 'production' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Holds this target's secrets; see docs/ENVIRONMENTS.md.
+    environment: ${{ endsWith(github.ref_name, '.dev') && 'development' || 'production' }}
 
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -49,7 +51,7 @@ jobs:
       - name: Check credentials
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set as repository secrets. The token needs Workers Scripts:Edit on this account."
+            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set as secrets of this environment. The token needs Workers Scripts:Edit on this account, plus Workers R2 Storage:Edit for production."
             exit 1
           fi
 
@@ -68,18 +70,20 @@ jobs:
             echo "::error::Deploys run from a tag. Pick a tag in \"Use workflow from\", not a branch."
             exit 1
           fi
-          if ! printf '%s' "$TAG" | grep -Eq '^[A-Za-z0-9.+_-]+$'; then
-            echo "::error::The tag contains characters outside [A-Za-z0-9.+_-]."
-            exit 1
-          fi
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/dev; then
             echo "::error::The tagged commit is not on dev. Merge it first, then tag."
             exit 1
           fi
-          case "$TAG" in
-            *.dev) echo "TARGET=development" >> "$GITHUB_ENV"; echo "S=:dev" >> "$GITHUB_ENV" ;;
-            *)     echo "TARGET=production"  >> "$GITHUB_ENV"; echo "S=" >> "$GITHUB_ENV" ;;
-          esac
+          # Fail closed: a mistyped tag (v1.4.0-dev) must never fall through to production.
+          # scripts/release-tag.mjs builds the same two shapes.
+          if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+\.dev$ ]]; then
+            { echo "TARGET=development"; echo "S=:dev"; echo "URL=https://dev.franciscosolis.cl"; } >> "$GITHUB_ENV"
+          elif [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            { echo "TARGET=production"; echo "S="; echo "URL=https://franciscosolis.cl"; } >> "$GITHUB_ENV"
+          else
+            echo "::error::$GITHUB_REF is not vX.Y.Z (production) or vX.Y.Z.dev (development)."
+            exit 1
+          fi
 
       # The version is pinned here rather than inherited, because this repository has no
       # `packageManager` field — and with neither, the action stops with "No pnpm version is
@@ -101,11 +105,33 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+      # Served as /version.txt, so the verification below can tell which release is live.
+      - name: Stamp version
+        run: echo "$GITHUB_REF_NAME $GITHUB_SHA" > public/version.txt
+
       - name: Build
         run: pnpm run "build$S"
 
+      # Before the site, so a page never links to an asset that is not there yet.
+      - name: Upload CDN assets
+        if: env.TARGET == 'production'
+        run: pnpm run cdn:sync
+
       - name: Deploy
         run: pnpm run "deploy$S"
+
+      # The query string skips any cached copy. A missing file answers with the SPA's index.html,
+      # so only the exact content counts.
+      - name: Verify
+        run: |
+          expected="$GITHUB_REF_NAME $GITHUB_SHA"
+          for attempt in $(seq 1 12); do
+            actual="$(curl -fsS --max-time 10 "$URL/version.txt?v=$GITHUB_SHA-$attempt" || true)"
+            if [ "$actual" = "$expected" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::$URL is not serving $expected. See docs/ENVIRONMENTS.md to roll back."
+          exit 1
 
       - name: Record what is deployed
         run: |

@@ -4,30 +4,19 @@ name: CDN
 # kit, the store badges and the profile pictures, plus the brand kit archive packed from them. See
 # scripts/cdn-sync.mjs for what is uploaded and how, and src/lib/cdn.ts for how the site reads it.
 #
-# Both stacks share the bucket, so this runs on the push to `dev` that ships them. When the `prd`
-# branch arrives, this should move behind it with production, the way deploy-dev.yml stays on `dev`.
-#
-# The upload and the site's deploy start from the same push and race. That is harmless for an asset
-# that only changed — the old copy keeps answering for the minute it takes — but a *new* file the
-# site links to is a broken image until this finishes. For a first upload, run this by hand (the
-# dispatch below, or `pnpm run cdn:sync` locally) before merging the change that links to it.
+# Production and development share the bucket, so it is published with production: deploy.yml runs
+# the same sync on every `vX.Y.Z` tag. This workflow is the manual upload, for a new asset the
+# development site needs before the next production release.
 
 on:
-  push:
-    branches: [dev]
-    paths:
-      - cdn/**
-      - scripts/badges-index.mjs
-      - scripts/brand-kit.mjs
-      - scripts/cdn-sync.mjs
-      - .github/workflows/cdn.yml
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# Shares the production deploy's group: both write to the same bucket.
 concurrency:
-  group: cdn
+  group: deploy-prod
   cancel-in-progress: false
 
 jobs:
@@ -35,6 +24,7 @@ jobs:
     name: sync cdn.franciscosolis.cl
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: production
 
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -46,14 +36,14 @@ jobs:
       - name: Check credentials
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set as repository secrets. The token needs Workers R2 Storage:Edit on this account."
+            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID must be set as secrets of the production environment. The token needs Workers R2 Storage:Edit on this account."
             exit 1
           fi
 
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Same pin as deploy-dev.yml, for the same reason: this repository has no `packageManager`.
+      # Same pin as deploy.yml, for the same reason: this repository has no `packageManager`.
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
